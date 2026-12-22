@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재고를 현장과 데이터로 봅니다</title>
+<meta name="description" content="점포 6년, 본사 SCM 9년. 재고 문제를 푸는 도구를 만들고 글을 씁니다.">
+<meta property="og:title" content="장부엔 있는데 매대엔 없는 재고를 찾습니다">
+<meta property="og:description" content="점포 6년, 본사 SCM 9년. 재고 문제를 푸는 도구를 만들고 글을 씁니다.">
+<meta property="og:image" content="https://rustyhaa.github.io/img/share.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eef5fb);--sub:light-dark(#4c5d73,#a9bacb);--line:light-dark(#d5dee7,#2a3b50);--sky:light-dark(#4fb3e8,#12486b);--on:light-dark(#10223a,#fff);--bar:light-dark(#10223a,#4fb3e8);--hot:#ff7a1a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.6vw,60px);max-width:13em}h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:clamp(23px,2.6vw,31px)}
+p{margin:14px 0 0;max-width:38em}a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.sky{background:var(--sky);color:var(--on);padding-top:0;padding-bottom:0}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;padding-top:10px}nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+.hero{padding-top:clamp(28px,5vw,64px)}
+#chart{display:block;width:100%;height:clamp(220px,31vw,360px);margin-top:28px}svg text{font:15px "IBM Plex Sans KR",sans-serif}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 40px;padding:18px 0 36px}.cap p{margin:0;font-size:16px;max-width:40em}
+.go{display:inline-block;padding:13px 22px;border-radius:8px;background:light-dark(#10223a,#fff);color:light-dark(#fff,#10223a);text-decoration:none;font-weight:700;white-space:nowrap}
+.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:center;margin-top:clamp(36px,5vw,72px)}
+.work:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.work:nth-child(even) .pic{order:2}.pic{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:14/9}.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.work p{color:var(--sub)}.work .ln{color:var(--ink);font-weight:700}
+.dark{background:light-dark(#10223a,#07101b);color:#fff}
+#posts{margin-top:28px;border-top:1px solid #ffffff40}#posts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:15px 0;border-bottom:1px solid #ffffff26;text-decoration:none}#posts a:hover b{text-decoration:underline}
+#posts b{font-weight:500;font-size:18px}#posts span{color:#b9cbdc;white-space:nowrap;font-variant-numeric:tabular-nums}#posts .top b{font-weight:700;font-size:clamp(21px,2.4vw,27px);line-height:1.35}
+.me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}.me p:first-child{margin-top:0}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:22px}.links a{padding:10px 0;font-weight:700}
+@media(max-width:760px){.work,.work:nth-child(even),.me{grid-template-columns:minmax(0,1fr)}.work:nth-child(even) .pic{order:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="band sky"><div class="in">
+<nav><a href="#work">만든 것</a><a href="#write">쓴 글</a><a href="#me">소개</a></nav>
+<div class="hero"><h1>장부엔 있는데 매대엔 없는 재고를 찾습니다</h1>
+<p>점포에서 6년, 본사 SCM에서 9년 일했습니다. 현장에서 겪은 재고 문제를 푸는 도구를 만들고 글을 씁니다.</p></div>
+<svg id="chart" role="img" aria-label="하루 28개씩 팔리던 상품이 43일 동안 판매 0이었던 그래프"></svg>
+<div class="cap"><p>월마트 공개 데이터에서 찾은 실제 사례입니다. 하루 28개씩 팔리던 식품이 한 점포에서만 43일 동안 멈췄고, 그동안 다른 점포들(흰 선)은 평소처럼 팔았습니다.</p>
+<a class="go" href="stockcheck/docs/">다른 사례도 보기</a></div>
+</div></header>
+
+<section class="band" id="work"><div class="in"><h2>재고가 들어와서 나갈 때까지, 막히는 곳마다 만든 도구</h2>
+<div id="works"></div></div></section>
+
+<section class="band dark" id="write"><div class="in"><h2>쓴 글</h2>
+<p>유통과 재고를 현업의 눈으로 씁니다. 브런치에 연재하고 있습니다.</p>
+<div id="posts"></div></div></section>
+
+<section class="band" id="me"><div class="in me"><h2>소개</h2><div>
+<p>대형 유통의 점포와 본사에서 15년째 일하고 있습니다. 사람이 매주 경험으로 하던 재고 판단을 기준과 시스템으로 바꾸고, 현장에서 실제로 돌아가게 하는 일을 해 왔습니다.</p>
+<p>도구마다 어떤 데이터를 썼는지 적어 두었습니다. 코드는 AI 코딩 도구와 함께 작성했습니다.</p>
+<div class="links"><a href="https://brunch.co.kr/@50b727d02385400">브런치</a><a href="https://github.com/rustyhaa">GitHub</a></div>
+</div></div></section>
+
+<script src="stockcheck/docs/data.js"></script>
+<script>{
+// 새 데모는 WORKS에, 새 글은 POSTS 맨 위에 한 줄 더한다
+const WORKS=[
+ ['diagnosis','https://scm-diagnosis.vercel.app','어떤 상품부터 손봐야 하나','상품 운영진단','재고를 오래 안고 있는지, 그만큼 벌어 주는지 두 가지로 상품을 나눠 먼저 볼 순서를 정합니다. 담당자의 판단도 기록으로 남깁니다.','상품명과 수치를 가린 데이터'],
+ ['import','https://rustyhaa.github.io/import-lifecycle-demo/','들여온 물량은 계획대로 팔리고 있나','품의 추적','수입상품이 센터에 들어와 매장에서 팔리기까지 주 단위로 따라갑니다. 덜 팔렸는데 또 들어오는 상품에는 경보가 뜹니다.','가상 데이터'],
+ ['product','https://rustyhaa.github.io/product-lifecycle-demo/','이 재고는 왜 쌓였나','상품 한 장','입고, 판매, 재고, 행사를 한 시간축에 놓고 상품 하나의 이력을 한 장으로 봅니다.','가상 데이터'],
+ ['disposal','https://rustyhaa.github.io/disp-lifecycle-site/easy.html','남은 재고는 언제 털어야 하나','처분 정책 시뮬레이터','상품마다 따로 정하던 할인을 규칙으로 바꾸면 재고 정리가 얼마나 빨라지는지 미리 돌려 봅니다.','가상 데이터'],
+];
+const POSTS=[
+ [15,'[현업자가 뜯어본 데이터 ①] 월마트 판매 데이터 5년','2026.12.16'],
+ [14,'AI솔루션: 파는 쪽의 말과 쓰는 쪽의 현실 사이','2026.12.09'],
+ [13,'SCM은 이음매의 일이다','2026.11.23'],
+ [12,'재고는 누구의 책임인가','2026.11.08'],
+ [3,'수요예측의 한계 이후, SCM은 무엇을 최적화해야 하는가','2026.11.04'],
+ [11,'모델의 다이얼은 만드는 쪽, 숫자에 대한 이의는 현장에','2026.10.27'],
+ [10,'새벽배송, 돈은 속도에서 안 난다','2026.10.21'],
+ [9,'우리가 매번 실패하는 이유','2026.10.14'],
+ [8,'완벽한 상품손익보다 먼저: 지표에 주인을 붙이는 일','2026.10.13'],
+ [7,'유통업의 디지털 트윈은 상품 하나에서 시작해야 한다','2026.10.08'],
+ [6,'추석 선물세트는 왜 다 팔리기 전에 사라질까','2026.10.06'],
+ [5,'발주는 왜 현장의 감을 아직 대체하지 못하는가','2026.10.05'],
+ [1,'왜 근거리 식품 유통에는 공룡이 없는가','2026.10.02'],
+];
+const $=i=>document.getElementById(i);
+$('works').innerHTML=WORKS.map(([k,u,q,n,t,d])=>`<article class="work"><a class="pic" href="${u}" tabindex="-1" aria-hidden="true"><img src="img/${k}.jpg" alt="" loading="lazy" width="1400" height="900"></a><div><h3>${q}</h3><p>${t}</p><p class="ln"><a href="${u}">${n} 열기</a></p><p style="margin-top:4px;font-size:15px">${d}</p></div></article>`).join('');
+$('posts').innerHTML=POSTS.map(([i,t,d],k)=>`<a class="${k?'':'top'}" href="https://brunch.co.kr/@50b727d02385400/${i}"><b>${t}</b><span>${d}</span></a>`).join('');
+const c=DATA.cases.find(c=>c.product=='FOODS_3_587'),el=$('chart');
+function draw(){
+  const W=el.clientWidth,H=el.clientHeight,top=10,bot=H-2,N=c.sales.length,[s,e]=c.gap,max=Math.max(...c.sales);
+  const x=i=>i*W/N,y=v=>bot-v/max*(bot-top),bw=Math.max(1.5,W/N-1.5);
+  el.innerHTML=`<rect x="${x(s)}" y="0" width="${x(e)-x(s)}" height="${bot}" fill="var(--hot)"/>`
+  +c.sales.map((v,i)=>v?`<rect x="${x(i)}" y="${y(v)}" width="${bw}" height="${bot-y(v)}" fill="var(--bar)"/>`:'').join('')
+  +`<path d="${c.others.map((v,i)=>(i?'L':'M')+(x(i)+bw/2).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`
+  +`<line x1="0" x2="${W}" y1="${bot}" y2="${bot}" stroke="currentColor"/>`
+  +`<text x="${x((s+e)/2)}" y="${bot-18}" text-anchor="middle" fill="#10223a" style="font-weight:700;font-size:${W>600?24:15}px">43일 동안 판매 0</text>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(el);draw();
+}</script></body></html>
