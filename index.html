@@ -1,95 +1,98 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>재고를 현장과 데이터로 봅니다</title>
-<meta name="description" content="점포 6년, 본사 SCM 9년. 재고 문제를 푸는 도구를 만들고 글을 씁니다.">
-<meta property="og:title" content="장부엔 있는데 매대엔 없는 재고를 찾습니다">
-<meta property="og:description" content="점포 6년, 본사 SCM 9년. 재고 문제를 푸는 도구를 만들고 글을 씁니다.">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박성하 | 재고 문제를 도구로 푸는 SCM 기획자</title>
+<meta name="description" content="이마트 SCM. 점포에서 6년, 본사에서 9년째 재고를 보고 있습니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rustyhaa.github.io/">
+<meta property="og:title" content="박성하 | 재고 문제를 도구로 푸는 SCM 기획자">
+<meta property="og:description" content="이마트 SCM. 점포에서 6년, 본사에서 9년째 재고를 보고 있습니다.">
 <meta property="og:image" content="https://rustyhaa.github.io/img/share.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eef5fb);--sub:light-dark(#4c5d73,#a9bacb);--line:light-dark(#d5dee7,#2a3b50);--sky:light-dark(#4fb3e8,#12486b);--on:light-dark(#10223a,#fff);--bar:light-dark(#10223a,#4fb3e8);--hot:#ff7a1a}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
-.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
-h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.6vw,60px);max-width:13em}h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:clamp(23px,2.6vw,31px)}
-p{margin:14px 0 0;max-width:38em}a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.sky{background:var(--sky);color:var(--on);padding-top:0;padding-bottom:0}
-nav{display:flex;flex-wrap:wrap;gap:0 26px;padding-top:10px}nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
-.hero{padding-top:clamp(28px,5vw,64px)}
-#chart{display:block;width:100%;height:clamp(220px,31vw,360px);margin-top:28px}svg text{font:15px "IBM Plex Sans KR",sans-serif}
-.cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 40px;padding:18px 0 36px}.cap p{margin:0;font-size:16px;max-width:40em}
-.go{display:inline-block;padding:13px 22px;border-radius:8px;background:light-dark(#10223a,#fff);color:light-dark(#fff,#10223a);text-decoration:none;font-weight:700;white-space:nowrap}
-.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:center;margin-top:clamp(36px,5vw,72px)}
-.work:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.work:nth-child(even) .pic{order:2}.pic{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:14/9}.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.work p{color:var(--sub)}.work .ln{color:var(--ink);font-weight:700}
-.dark{background:light-dark(#10223a,#07101b);color:#fff}
-#posts{margin-top:28px;border-top:1px solid #ffffff40}#posts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:15px 0;border-bottom:1px solid #ffffff26;text-decoration:none}#posts a:hover b{text-decoration:underline}
-#posts b{font-weight:500;font-size:18px}#posts span{color:#b9cbdc;white-space:nowrap;font-variant-numeric:tabular-nums}#posts .top b{font-weight:700;font-size:clamp(21px,2.4vw,27px);line-height:1.35}
-.me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}.me p:first-child{margin-top:0}
-.links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:22px}.links a{padding:10px 0;font-weight:700}
-@media(max-width:760px){.work,.work:nth-child(even),.me{grid-template-columns:minmax(0,1fr)}.work:nth-child(even) .pic{order:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{color-scheme:light;--bg:#cacfd4;--ink:#1d2429;--sub:#3f4a52;--line:#9da7af;--hot:#e8431f;--deep:#a82c10}
+*{box-sizing:border-box;min-width:0;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:1200px;margin:auto;padding-inline:max(5vw,20px)}section{padding-block:clamp(52px,7vw,96px)}
+h1,h2,h3{line-height:1.25;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(33px,4.9vw,58px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:23px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--deep)}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px;padding-block:22px}header b{font-size:20px}nav{display:flex;gap:24px}nav a{padding:8px 0;text-decoration:none;font-weight:500}
+.top{padding-block:clamp(26px,4vw,52px) clamp(30px,4vw,48px)}.top p{font-size:clamp(17px,1.7vw,20px);margin-top:16px}
+.shelf{height:clamp(300px,42vw,540px);background:url(img/shelf.jpg) 70% 28%/cover}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:13px 24px;border-radius:6px;text-decoration:none}.btn:hover{background:var(--deep);color:#fff}
+.case{display:grid;grid-template-columns:5fr 6fr;gap:20px clamp(28px,5vw,72px)}.case p+p{margin-top:12px}
+#chart{display:block;width:100%;height:clamp(230px,28vw,330px);margin:36px 0 10px}.key{font-size:15px;color:var(--sub)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}.tools a{text-decoration:none;display:block}.tools img{display:block;width:100%;height:auto;margin-bottom:14px;-webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent)}
+.tools p{margin-top:6px;font-size:16px;color:var(--sub)}.tools u{display:inline-block;margin-top:10px;font-weight:700}.tools small{display:block;font-size:14px;color:var(--sub)}
+.job{display:grid;grid-template-columns:5fr 6fr;gap:6px clamp(28px,5vw,72px);padding:24px 0;border-top:1px solid var(--line)}.job span{display:block;color:var(--sub);font-size:16px}.jobs{margin-top:30px}
+.posts a{display:block;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(20px,2.2vw,26px);font-weight:700;text-decoration:none;letter-spacing:-.02em;line-height:1.35}.posts{margin:28px 0 14px}
+.end{background:var(--ink);color:#fff}.end .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px 40px}.end p{color:#c3ccd3;margin-top:8px}.end .btn{background:var(--hot);color:#1d1310;font-size:19px;padding:16px 30px}.end .btn:hover{background:#fff}
+.who{display:flex;align-items:center;gap:20px}.sw{display:flex;background:#aeb7be;border-radius:8px;padding:4px}.sw button{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:none;border:0;border-radius:5px;padding:7px 16px;cursor:pointer}.sw button[aria-pressed=true]{background:var(--ink);color:#fff}
+[hidden]{display:none!important}
+@media(max-width:900px){.tools{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.case,.job{grid-template-columns:1fr}nav{width:100%}.who{width:100%;justify-content:space-between}.tools{gap:30px 18px}.tools h3{font-size:20px}}
+
+.kids{display:block;width:100%;height:clamp(300px,50vw,660px);object-fit:cover;object-position:50% 45%}
+.row{display:grid;grid-template-columns:5fr 6fr;gap:6px clamp(28px,5vw,72px);padding:26px 0;border-top:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:44px 36px}.ch{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:22px;align-items:center}.pose{height:300px;display:flex;align-items:flex-end;justify-content:center}.pose img{max-height:100%;max-width:100%}.ch p{margin-top:8px}
+.ch h3{font-size:32px}.lead{margin:12px 0 36px}.ch dl{margin-top:10px}.ch dl div{padding:12px 0;border-top:1px solid var(--line)}.ch dt{font-weight:700}.ch dd{margin:0}.ch .ml{margin-top:18px;font-weight:700}.moods{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.moods button{font:500 16px "IBM Plex Sans KR",sans-serif;color:var(--ink);background:#aeb7be;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}.moods button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cuts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 20px}.cuts img{width:100%;height:auto;display:block}
+.pod{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(28px,5vw,72px);align-items:start}.pod audio{width:100%;margin:12px 0 18px}.lk{display:flex;flex-wrap:wrap;gap:6px 28px;font-weight:700}
+@media(max-width:900px){.cast{grid-template-columns:1fr}}
+@media(max-width:700px){.row,.pod{grid-template-columns:1fr}.cuts{grid-template-columns:1fr 1fr}.ch{grid-template-columns:1fr;gap:14px}.pose{height:240px}.kids{object-position:50% 45%}}
 </style></head><body>
+<header class="in"><div class="who"><b>박성하</b><div class="sw" role="group" aria-label="보기 전환"><button data-m="work" aria-pressed="true">회사에서</button><button data-m="home" aria-pressed="false">집에서</button></div></div><nav><a href="#work">만든 것</a><a href="#career">해 온 일</a><a href="#write">쓴 글</a><a href="#contact">연락</a></nav></header>
+<main id="m-work">
+<div class="in top"><h1>현장에서 겪은 재고 문제를,<br>데이터로 찾아 직접 도구로 만듭니다</h1><p>이마트 SCM. 점포에서 6년, 본사에서 9년째 재고를 보고 있습니다.</p></div>
+<div class="shelf" role="img" aria-label="상자로 가득 찬 선반에 빈칸 하나가 빨갛게 보이는 그림"></div>
 
-<header class="band sky"><div class="in">
-<nav><a href="#work">만든 것</a><a href="#write">쓴 글</a><a href="#me">소개</a></nav>
-<div class="hero"><h1>장부엔 있는데 매대엔 없는 재고를 찾습니다</h1>
-<p>점포에서 6년, 본사 SCM에서 9년 일했습니다. 현장에서 겪은 재고 문제를 푸는 도구를 만들고 글을 씁니다.</p></div>
-<svg id="chart" role="img" aria-label="하루 28개씩 팔리던 상품이 43일 동안 판매 0이었던 그래프"></svg>
-<div class="cap"><p>월마트 공개 데이터에서 찾은 실제 사례입니다. 하루 28개씩 팔리던 식품이 한 점포에서만 43일 동안 멈췄고, 그동안 다른 점포들(흰 선)은 평소처럼 팔았습니다.</p>
-<a class="go" href="stockcheck/docs/">다른 사례도 보기</a></div>
-</div></header>
+<section id="work"><div class="in"><div class="case"><h2>하루 28개씩 팔리던 식품이 43일 동안 0개였습니다</h2>
+<div><p>월마트가 공개한 실제 판매 기록입니다. 같은 기간 다른 점포에서는 평소처럼 팔렸습니다. 살 사람은 있는데 이 점포 매대에만 상품이 없었던 건 아닌지, 가서 확인해 볼 만한 사례입니다.</p>
+<p>재고 숫자 없이 판매 기록만으로 이런 상품을 골라내고, 며칠째에 확인하러 가야 하는지 계산하는 도구를 만들었습니다.</p></div></div>
+<svg id="chart" role="img" aria-label="43일 동안 판매가 0이었던 그래프"></svg>
+<p class="key">막대는 이 점포의 하루 판매량, 선은 다른 점포들의 판매 흐름</p>
+<p style="margin-top:22px"><a class="btn" href="stockcheck/docs/">멈춘 상품 찾기</a></p></div></section>
 
-<section class="band" id="work"><div class="in"><h2>재고가 들어와서 나갈 때까지, 막히는 곳마다 만든 도구</h2>
-<div id="works"></div></div></section>
+<section style="padding-top:0"><div class="in"><h2>재고가 들어와서 나갈 때까지</h2><div class="tools" id="tools"></div></div></section>
 
-<section class="band dark" id="write"><div class="in"><h2>쓴 글</h2>
-<p>유통과 재고를 현업의 눈으로 씁니다. 브런치에 연재하고 있습니다.</p>
-<div id="posts"></div></div></section>
-
-<section class="band" id="me"><div class="in me"><h2>소개</h2><div>
-<p>대형 유통의 점포와 본사에서 15년째 일하고 있습니다. 사람이 매주 경험으로 하던 재고 판단을 기준과 시스템으로 바꾸고, 현장에서 실제로 돌아가게 하는 일을 해 왔습니다.</p>
-<p>도구마다 어떤 데이터를 썼는지 적어 두었습니다. 코드는 AI 코딩 도구와 함께 작성했습니다.</p>
-<div class="links"><a href="https://brunch.co.kr/@50b727d02385400">브런치</a></div>
+<section id="career" style="padding-top:0"><div class="in"><h2>이마트에서 해 온 일</h2><div class="jobs">
+<div class="job"><h3>장부엔 있는데 매대엔 없는 재고 찾기<span>총괄 PM</span></h3><p>점포가 먼저 확인할 상품을 골라 주는 기준을 만들어 전 점포에 적용했습니다. 재고를 0으로 바로잡은 상품은 발주가 다시 나간 비율이 확인하지 않은 상품의 4배였습니다.</p></div>
+<div class="job"><h3>안 팔리는 재고 자동 처분<span>실무 PM</span></h3><p>처분 기준을 8개 유형으로 정리해 매주 자동으로 돌아가게 했습니다. 할인 단계를 나눈 뒤 2023년 2~5월 처분 손실이 1년 전보다 약 42% 줄었습니다.</p></div>
+<div class="job"><h3>폐기될 상품 다시 팔기<span>실무 PM</span></h3><p>버려질 상품을 전문업체가 사서 다시 팔 수 있게 기준과 절차를 만들었습니다. 2024년 5월부터 2026년 7월까지 34.5억 원어치가 다시 팔렸습니다.</p></div>
+<div class="job"><h3>재고를 옮기고 나누는 AI 에이전트<span>현업 리드, 사내 AI 해커톤 본선</span></h3><p>업무 기준을 설계한 점포 간 재고 이동 에이전트가 베타 운영 중입니다. 동료와 둘이 만든 재고 배분 에이전트는 사내 해커톤 135팀 중 본선 18팀에 올랐습니다.</p></div>
 </div></div></section>
 
-<script src="stockcheck/docs/data.js"></script>
-<script>{
-// 새 데모는 WORKS에, 새 글은 POSTS 맨 위에 한 줄 더한다
-const WORKS=[
- ['diagnosis','https://scm-diagnosis.vercel.app','어떤 상품부터 손봐야 하나','상품 운영진단','재고를 오래 안고 있는지, 그만큼 벌어 주는지 두 가지로 상품을 나눠 먼저 볼 순서를 정합니다. 담당자의 판단도 기록으로 남깁니다.','상품명과 수치를 가린 데이터'],
- ['import','https://rustyhaa.github.io/import-lifecycle-demo/','들여온 물량은 계획대로 팔리고 있나','품의 추적','수입상품이 센터에 들어와 매장에서 팔리기까지 주 단위로 따라갑니다. 덜 팔렸는데 또 들어오는 상품에는 경보가 뜹니다.','가상 데이터'],
- ['product','https://rustyhaa.github.io/product-lifecycle-demo/','이 재고는 왜 쌓였나','상품 한 장','입고, 판매, 재고, 행사를 한 시간축에 놓고 상품 하나의 이력을 한 장으로 봅니다.','가상 데이터'],
- ['disposal','https://rustyhaa.github.io/disp-lifecycle-site/easy.html','남은 재고는 언제 털어야 하나','처분 정책 시뮬레이터','상품마다 따로 정하던 할인을 규칙으로 바꾸면 재고 정리가 얼마나 빨라지는지 미리 돌려 봅니다.','가상 데이터'],
-];
-const POSTS=[
- [15,'[현업자가 뜯어본 데이터 ①] 월마트 판매 데이터 5년','2026.12.16'],
- [14,'AI솔루션: 파는 쪽의 말과 쓰는 쪽의 현실 사이','2026.12.09'],
- [13,'SCM은 이음매의 일이다','2026.11.23'],
- [12,'재고는 누구의 책임인가','2026.11.08'],
- [3,'수요예측의 한계 이후, SCM은 무엇을 최적화해야 하는가','2026.11.04'],
- [11,'모델의 다이얼은 만드는 쪽, 숫자에 대한 이의는 현장에','2026.10.27'],
- [10,'새벽배송, 돈은 속도에서 안 난다','2026.10.21'],
- [9,'우리가 매번 실패하는 이유','2026.10.14'],
- [8,'완벽한 상품손익보다 먼저: 지표에 주인을 붙이는 일','2026.10.13'],
- [7,'유통업의 디지털 트윈은 상품 하나에서 시작해야 한다','2026.10.08'],
- [6,'추석 선물세트는 왜 다 팔리기 전에 사라질까','2026.10.06'],
- [5,'발주는 왜 현장의 감을 아직 대체하지 못하는가','2026.10.05'],
- [1,'왜 근거리 식품 유통에는 공룡이 없는가','2026.10.02'],
-];
+<section id="write" style="padding-top:0"><div class="in"><h2>쓴 글</h2><div class="posts">
+<a href="https://brunch.co.kr/@50b727d02385400/12">재고는 누구의 책임인가</a>
+<a href="https://brunch.co.kr/@50b727d02385400/13">SCM은 이음매의 일이다</a>
+<a href="https://brunch.co.kr/@50b727d02385400/10">새벽배송, 돈은 속도에서 안 난다</a></div>
+<a href="https://brunch.co.kr/@50b727d02385400" style="font-weight:700">브런치에서 전체 글 보기</a></div></section>
+
+</main>
+<main id="m-home" hidden>
+<div class="in top"><h1>오늘 있었던 일이<br>밤이면 동화가 됩니다</h1><p>집에서는 쌍둥이 아빠입니다. 아이들의 하루로 티노와 코코 이야기를 만듭니다.</p></div>
+<img class="kids" src="img/kids.jpg" alt="회색 상자가 놓인 선반 칸마다 아기 티라노 티노와 아기 범고래 코코가 들어가 있는 그림">
+<section><div class="in">
+<div class="row"><h3>처음엔 엄마가 읽어 줄 동화였습니다</h3><p>쌍둥이의 하루를 동화로 만들어 주고 싶었습니다. 주인공이 필요해서 아기 티라노 티노와 아기 범고래 코코를 만들었습니다.</p></div>
+<div class="row"><h3>사람 대신 공룡과 범고래를 그렸습니다</h3><p>아이들 모습으로도 그려 봤지만 티노와 코코만 나온 그림이 훨씬 좋았습니다. 그 뒤로 이야기에는 둘만 나옵니다.</p></div>
+<div class="row"><h3>첫 관객은 냉정했습니다</h3><p>처음 만든 영상을 보여 줬더니 신기해하다가, 금세 다른 걸 보여 달라고 난리였습니다. 아이들에게 티노와 코코는 아직 "공룡이다", "범고래다" 정도였습니다.</p></div>
+<div class="row"><h3>그래도 거의 매일 밤 만들었습니다</h3><p>그날 있었던 일을 AI와 함께 네 컷 만화와 동화로 남겼습니다. 쌓일수록 기록으로만 두기엔 아까웠습니다. 이제는 아이들이 컸을 때 물려줄 이야기로 만들고 있습니다.</p></div>
+</div></section>
+<section style="padding-top:0"><div class="in"><h2>티노와 코코를 소개합니다</h2><p class="lead">둘 다 우리 집 쌍둥이에게서 나왔습니다. 아이들이 좋아하는 동물은 모습이 되고, 매일 밤 적어 둔 하루는 성격이 됐습니다.</p><div class="cast"><div class="ch"><div class="pose"><img src="img/tino_cheer.webp" alt="티노"></div><div><h3>티노</h3><p>공룡 이름을 척척 맞히는 아이에게서 나왔습니다. "내 거야!"부터 외치고, 뜻대로 안 되면 바닥에 드러눕습니다.</p><p class="ml">표정 바꿔 보기</p><div class="moods"><button data-i="tino_cheer" aria-pressed="true">신남</button><button data-i="tino_proud" aria-pressed="false">으쓱</button><button data-i="tino_angry" aria-pressed="false">떼쓰기</button><button data-i="tino_wronged" aria-pressed="false">속상</button></div></div></div><div class="ch"><div class="pose"><img src="img/coco_curious.webp" alt="코코"></div><div><h3>코코</h3><p>범고래를 좋아하는 아이에게서 나왔습니다. 살금살금 다가가 들여다보고, "나도! 나도!" 따라 합니다.</p><p class="ml">표정 바꿔 보기</p><div class="moods"><button data-i="coco_curious" aria-pressed="true">호기심</button><button data-i="coco_cheer" aria-pressed="false">신남</button><button data-i="coco_mischief" aria-pressed="false">장난기</button><button data-i="coco_sulk" aria-pressed="false">억울</button></div></div></div></div></div></section>
+<section style="padding-top:0"><div class="in"><h2>별 터널을 지나 무지개를 찾은 날</h2><div class="cuts"><img src="img/cut1.jpg" alt="손전등 불빛을 올려다보는 티노와 코코" loading="lazy"><img src="img/cut2.jpg" alt="별빛 터널을 기어가는 티노와 코코" loading="lazy"><img src="img/cut3.jpg" alt="까만 종이를 긁어 무지개를 그리는 티노와 코코" loading="lazy"><img src="img/cut4.jpg" alt="완성한 무지개 그림 앞에 엎드린 티노와 코코" loading="lazy"></div><p class="lk"><a href="https://www.instagram.com/tino.and.coco/">인스타그램에서 네 컷 더 보기</a></p></div></section>
+<section style="padding-top:0"><div class="in pod"><div><h2>영어로 듣는 잠자리 동화</h2><p style="margin-top:14px">짧은 동화를 몇 편씩 묶어 팟캐스트로 올립니다. 낭독은 AI 목소리입니다.</p></div>
+<div><h3>동물 친구들, 6분</h3><p>코코 머리 위에 앉은 꿩, 양머리 수건, 너구리 가방 이야기</p><audio controls preload="none" src="https://anchor.fm/s/11b75b57c/podcast/play/131423176/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-15%2F4be1803c-e575-d097-a740-7d86c8004af2.mp3" aria-label="동물 친구들 편 듣기"></audio><p class="lk"><a href="https://open.spotify.com/show/01ePyrNVSUIPZSeYrHmJFm">스포티파이에서 듣기</a><a href="https://podcasts.apple.com/us/podcast/tino-coco-bedtime-stories/id6847477391">애플 팟캐스트에서 듣기</a></p></div></div></section>
+<section style="padding-top:0"><div class="in pod"><h2>글자랑 노는 한글 놀이터</h2><div><p>글자를 터뜨리고, 씻기고, 별자리로 잇는 웹 게임입니다. 설치 없이 바로 해 볼 수 있습니다.</p><p style="margin-top:20px"><a class="btn" href="https://rustyhaa.github.io/tinokoko-dino-game/games/">놀이터 가기</a></p></div></div></section>
+</main>
+<section class="end" id="contact"><div class="in"><div><h2>비어 있는 칸이 있다면, 불러 주세요</h2><p>채용이나 협업 제안은 링크드인 메시지로 받습니다.</p></div><a class="btn" href="https://www.linkedin.com/in/sungha-park-8aa88a234">링크드인으로 연락하기</a></div></section>
+<script src="data.js"></script><script>{
+const T=[['in','https://rustyhaa.github.io/import-lifecycle-demo/','계획대로 팔리고 있나','들어온 물량이 매장에서 팔리기까지 주 단위로 따라갑니다.','품의 추적'],['pile','https://rustyhaa.github.io/product-lifecycle-demo/','이 재고는 왜 쌓였나','입고, 판매, 재고, 행사를 한 시간축에 놓고 봅니다.','상품 한 장'],['pick','https://scm-diagnosis.vercel.app','무엇부터 손봐야 하나','재고 부담과 수익을 함께 보고 먼저 볼 순서를 정합니다.','상품 운영진단'],['out','https://rustyhaa.github.io/disp-lifecycle-site/easy.html','언제 털어야 하나','할인 규칙을 바꾸면 재고가 얼마나 빨리 빠지는지 돌려 봅니다.','처분 정책 시뮬레이터']];
 const $=i=>document.getElementById(i);
-$('works').innerHTML=WORKS.map(([k,u,q,n,t,d])=>`<article class="work"><a class="pic" href="${u}" tabindex="-1" aria-hidden="true"><img src="img/${k}.jpg" alt="" loading="lazy" width="1400" height="900"></a><div><h3>${q}</h3><p>${t}</p><p class="ln"><a href="${u}">${n} 열기</a></p><p style="margin-top:4px;font-size:15px">${d}</p></div></article>`).join('');
-$('posts').innerHTML=POSTS.map(([i,t,d],k)=>`<a class="${k?'':'top'}" href="https://brunch.co.kr/@50b727d02385400/${i}"><b>${t}</b><span>${d}</span></a>`).join('');
+$('tools').innerHTML=T.map(([k,u,q,d,n])=>`<a href="${u}"><img src="img/${k}.jpg" alt="" width="800" height="540"><h3>${q}</h3><p>${d}</p><u>${n}</u><small>가상 데이터</small></a>`).join('');
 const c=DATA.cases.find(c=>c.product=='FOODS_3_587'),el=$('chart');
-function draw(){
-  const W=el.clientWidth,H=el.clientHeight,top=10,bot=H-2,N=c.sales.length,[s,e]=c.gap,max=Math.max(...c.sales);
-  const x=i=>i*W/N,y=v=>bot-v/max*(bot-top),bw=Math.max(1.5,W/N-1.5);
-  el.innerHTML=`<rect x="${x(s)}" y="0" width="${x(e)-x(s)}" height="${bot}" fill="var(--hot)"/>`
-  +c.sales.map((v,i)=>v?`<rect x="${x(i)}" y="${y(v)}" width="${bw}" height="${bot-y(v)}" fill="var(--bar)"/>`:'').join('')
-  +`<path d="${c.others.map((v,i)=>(i?'L':'M')+(x(i)+bw/2).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`
-  +`<line x1="0" x2="${W}" y1="${bot}" y2="${bot}" stroke="currentColor"/>`
-  +`<text x="${x((s+e)/2)}" y="${bot-18}" text-anchor="middle" fill="#10223a" style="font-weight:700;font-size:${W>600?24:15}px">43일 동안 판매 0</text>`;
-}
-const ro=new ResizeObserver(draw);ro.observe(el);draw();
-}</script></body></html>
+const draw=()=>{if(!el.clientWidth)return;const W=el.clientWidth,H=el.clientHeight,b=H-2,n=c.sales.length,[s,e]=c.gap,m=Math.max(...c.sales),x=i=>i*W/n,y=v=>b-v/m*(b-8),w=Math.max(1.5,W/n-2);
+el.innerHTML=`<rect x="${x(s)}" width="${x(e)-x(s)}" height="${b}" fill="#e8431f"/>`+c.sales.map((v,i)=>v?`<rect x="${x(i)}" y="${y(v)}" width="${w}" height="${b-y(v)}" fill="#f3f5f7"/>`:'').join('')+`<path d="${c.others.map((v,i)=>(i?'L':'M')+(x(i)+w/2).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="#1d2429" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 ${b}H${W}" stroke="#1d2429"/><text x="${x((s+e)/2)}" y="${b-18}" text-anchor="middle" font-weight="700" font-size="${W>600?26:16}" fill="#1d1310">43일, 판매 0</text>`};
+const nav=document.querySelector('nav');
+const mode=(m,top)=>{for(const k of ['work','home'])$('m-'+k).hidden=k!=m;nav.hidden=m!='work';document.querySelectorAll('audio').forEach(a=>a.pause());document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));if(top)scrollTo(0,0)};
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.m=='home'?'#home':location.pathname+location.search);mode(b.dataset.m,1)});
+if(location.hash=='#home')mode('home');
+document.querySelectorAll('.moods button').forEach(b=>b.onclick=()=>{const c=b.closest('.ch');c.querySelector('.pose img').src='img/'+b.dataset.i+'.webp';c.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+new ResizeObserver(draw).observe(el);draw()}</script></body></html>

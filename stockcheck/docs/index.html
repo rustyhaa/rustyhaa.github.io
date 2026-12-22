@@ -2,14 +2,13 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>멈춘 상품 찾기</title>
-<meta name="claude:search" content="판매 데이터에서 잘 팔리다 갑자기 멈춘 상품을 찾아내는 진단 도구의 소개 페이지. 월마트 공개 데이터로 찾은 실제 사례 8건을 눌러 보고, 며칠째 멈췄는지에 따라 다시 팔릴 가능성을 확인한다. 하늘색 첫 화면에 큰 판매 그래프가 있는 포트폴리오.">
+<meta name="claude:search" content="판매 데이터에서 잘 팔리다 갑자기 멈춘 상품을 찾아내는 진단 도구의 소개 페이지. 월마트 공개 데이터로 찾은 실제 사례 8건을 눌러 보고, 며칠째 멈췄는지에 따라 다시 팔릴 가능성을 확인한다. 회색 첫 화면에 큰 판매 그래프가 있는 포트폴리오.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eef5fb);--sub:light-dark(#4c5d73,#a9bacb);--line:light-dark(#d5dee7,#2a3b50);--sky:light-dark(#4fb3e8,#12486b);--on:light-dark(#10223a,#fff);--bar:light-dark(#10223a,#4fb3e8);--hot:#ff7a1a;--soft:light-dark(#b9d3e3,#35536c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#cacfd4;--ink:#1d2429;--sub:#3f4a52;--line:#9da7af;--sky:#cacfd4;--on:#1d2429;--bar:#f3f5f7;--hot:#e8431f;--soft:#a3adb5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","WenQuanYi Zen Hei",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
 h1,h2{font-weight:700;line-height:1.18;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,40px)}
 p{margin:12px 0 0;max-width:42em}svg{display:block;width:100%}svg text{font:14px "IBM Plex Sans KR","WenQuanYi Zen Hei",sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -17,8 +16,8 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .nums{display:flex;flex-wrap:wrap;gap:8px 44px;margin:20px 0 4px}.nums b{display:block;font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-variant-numeric:tabular-nums}
 #chart{height:clamp(250px,36vw,370px)}
 .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
-.pick button{min-height:62px;padding:8px 14px;border:0;border-radius:8px;text-align:left;line-height:1.35;background:light-dark(#ffffff66,#ffffff1a)}
-.pick button[aria-pressed=true]{background:light-dark(#10223a,#fff);color:light-dark(#fff,#10223a)}
+.pick button{min-height:62px;padding:8px 14px;border:0;border-radius:8px;text-align:left;line-height:1.35;background:#aeb7be}
+.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
 .pick b{display:block}.small{font-size:14px}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
 .big{font-size:clamp(76px,12vw,136px);font-weight:700;line-height:1;letter-spacing:-.04em;margin-top:20px;font-variant-numeric:tabular-nums}
@@ -26,19 +25,19 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 #days i{display:block;width:100%;background:var(--soft);border-radius:3px 3px 0 0}#days [aria-pressed=true] i{background:var(--hot)}
 .ends{display:flex;justify-content:space-between;color:var(--sub);border-top:1px solid var(--line);padding-top:6px}
 input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:14px 0 0}
-.dark{background:light-dark(#10223a,#07101b);color:#fff}
-#cells{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:3px}#cells i{aspect-ratio:1;background:#4fb3e8;border-radius:2px}#cells .m{background:#fff}#cells .s{background:var(--hot)}
-.key{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px}.key i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:8px;background:#4fb3e8}
+.dark{background:var(--ink);color:#fff}
+#cells{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:3px}#cells i{aspect-ratio:1;background:#7f8c96;border-radius:2px}#cells .m{background:#fff}#cells .s{background:var(--hot)}
+.key{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px}.key i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:8px;background:#7f8c96}
 #rev{margin-top:28px;display:grid;gap:12px}#rev div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;align-items:center}
 #rev span{display:flex;align-items:center;gap:10px}#rev i{height:26px;border-radius:0 4px 4px 0;background:var(--soft)}#rev .h i{background:var(--hot)}
 .end{border-top:1px solid var(--line)}ul{margin:12px 0 0;padding-left:1.2em}li{margin-top:6px}
-pre{overflow-x:auto;margin:16px 0 0;padding:16px;border-radius:8px;background:light-dark(#eaf4fa,#14263a);font:14px/1.6 ui-monospace,Consolas,"WenQuanYi Zen Hei Mono",monospace}
+pre{overflow-x:auto;margin:16px 0 0;padding:16px;border-radius:8px;background:#dde1e4;font:14px/1.6 ui-monospace,Consolas,"WenQuanYi Zen Hei Mono",monospace}
 a{color:inherit}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:repeat(2,minmax(0,1fr))}#cells{grid-template-columns:repeat(26,minmax(0,1fr))}#days{height:180px}#rev div{grid-template-columns:minmax(0,1fr);gap:2px}.nums{gap:8px 28px}}
 </style></head><body>
 
 <section class="band sky" id="case"><div class="in">
-<p style="margin:0 0 18px"><a href="../../">홈으로</a></p>
+<p style="margin:0 0 clamp(24px,4vw,48px);display:flex;gap:20px;align-items:baseline"><b style="font-size:20px">박성하</b><a href="../../">홈으로</a></p>
 <h1 id="title">잘 팔리던 상품이 갑자기 멈췄다</h1>
 <p id="lead"></p>
 <div class="nums" id="nums"></div>
@@ -72,17 +71,14 @@ a{color:inherit}
 </div></section>
 
 <section class="band end" id="use"><div class="in two" style="align-items:start">
-<div><h2>직접 돌려 보기</h2>
-<p>날짜, 상품, 거점, 판매량, 재고 상태가 든 CSV를 넣으면 가서 확인할 상품 목록과 회복률이 나옵니다.</p>
-<p><a href="https://github.com/rustyhaa/rustyhaa.github.io/tree/main/stockcheck">코드와 사용법 보기</a></p>
-<pre>pip install -r requirements.txt
-python -m stockcheck examples/sample.csv
-python -m pytest</pre></div>
+<div><h2>필요한 데이터</h2>
+<p>날짜, 상품, 점포나 창고, 판매량이 있으면 됩니다. 재고 상태까지 있으면 품절인지 숨은 재고인지도 나눠 봅니다.</p>
+<p>이 도구는 가서 확인할 상품 목록과, 며칠째에 확인하러 갈지를 알려 줍니다.</p></div>
 <div><h2>알고 봐야 할 것</h2>
 <ul><li>의심 구간은 가서 확인할 곳이지, 재고 오류로 확정된 곳이 아닙니다. 실사 결과가 없어 적중률은 재지 못했습니다.</li>
 <li>놓친 판매는 멈추기 전 28일 평균이 이어졌다고 본 추정입니다.</li>
 <li>아마존 리뷰는 무작위가 아니라 원본의 앞 30만 건입니다.</li></ul>
-<p>SCM 실무 15년 차가 만들었습니다. 코드는 AI 코딩 도구와 함께 작성했습니다.</p>
+<p>이마트에서 15년째 재고를 보고 있는 SCM 실무자가 공개 데이터로 만들었습니다. 코드는 AI 코딩 도구와 함께 작성했습니다.</p>
 <p class="small">데이터: <a href="https://zenodo.org/records/12636070">Walmart M5</a>(CC BY 4.0), <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">FreshRetailNet-50K</a>(CC BY 4.0), <a href="https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023">Amazon Reviews 2023</a>(집계만 사용)</p></div>
 </div></section>
 
@@ -100,15 +96,15 @@ function draw(){
   const inside=wide>150,t=`${c.days}일 동안 판매 0`;
   $('chart').innerHTML=`<rect x="${x(s)}" y="${top-6}" width="${wide}" height="${bot-top+6}" fill="var(--hot)"/>`
   +c.sales.map((v,i)=>v?`<rect x="${x(i)}" y="${y(v)}" width="${bw}" height="${bot-y(v)}" fill="var(--bar)"/>`:'').join('')
-  +`<path d="${line}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`
+  +`<path d="${line}" fill="none" stroke="#1d2429" stroke-width="2.5" stroke-linejoin="round"/>`
   +`<line x1="0" x2="${W}" y1="${bot}" y2="${bot}" stroke="currentColor"/>`
-  +`<text x="${mid}" y="${inside?bot-16:16}" text-anchor="middle" style="font-size:${inside&&W>600?22:15}px;font-weight:700" fill="${inside?'#10223a':'currentColor'}">${t}</text>`
+  +`<text x="${mid}" y="${inside?bot-16:16}" text-anchor="middle" style="font-size:${inside&&W>600?22:15}px;font-weight:700;${inside?'paint-order:stroke;stroke:#e8431f;stroke-width:8px':''}" fill="${inside?'#1d1310':'currentColor'}">${t}</text>`
   +`<text x="0" y="${H-7}" fill="currentColor">${md(c,0)}</text><text x="${W}" y="${H-7}" text-anchor="end" fill="currentColor">${md(c,N-1)}</text>`
   +(W>520?`<text x="${x(s)}" y="${H-7}" text-anchor="middle" fill="currentColor">${md(c,s)}</text>`:'')
 }
 function pick(i){cur=i;const c=D.cases[i];
   $('title').textContent=`하루 ${Math.round(c.usual)}개씩 팔리던 상품이 ${c.days}일 동안 멈췄다`;
-  $('lead').textContent=`${c.start.slice(0,4)}년 월마트 ${shop(c)}의 ${kind(c)} ${c.product}. 막대는 이 점포, 흰 선은 다른 점포 9곳의 판매를 이 점포 크기에 맞춘 것입니다. 같은 기간 다른 점포들은 평소의 ${c.others_pct}%를 팔았습니다.`;
+  $('lead').textContent=`${c.start.slice(0,4)}년 월마트 ${shop(c)}의 ${kind(c)} ${c.product}. 막대는 이 점포, 선은 다른 점포 9곳의 판매를 이 점포 크기에 맞춘 것입니다. 같은 기간 다른 점포들은 평소의 ${c.others_pct}%를 팔았습니다.`;
   $('nums').innerHTML=[[c.days+'일','판매 0'],[n(c.lost)+'개','놓친 판매 추정'],['$'+n(c.revenue),'놓친 매출 추정']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
   [...$('pick').children].forEach((b,k)=>b.setAttribute('aria-pressed',k==i));draw()}
 $('pick').innerHTML=D.cases.map(c=>`<button type="button"><b>${c.days}일 멈춤</b><span class="small">${shop(c)} ${kind(c)}, $${n(c.revenue)}</span></button>`).join('');
