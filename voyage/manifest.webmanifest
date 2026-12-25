@@ -1,0 +1,33 @@
+{
+ "id": "/voyage/",
+ "name": "돌아올 만큼만",
+ "short_name": "돌아올 만큼만",
+ "description": "물이 다 떨어지기 전에 돌아오세요. 새와 구름과 나뭇잎을 읽어 빈 바다 지도를 그리는 게임.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#eef2ee",
+ "theme_color": "#eef2ee",
+ "icons": [
+  {
+   "src": "./icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -7,6 +7,8 @@
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:url" content="https://rustyhaa.github.io/strategist/">
 <meta property="og:title" content="책사"><meta property="og:description" content="적은 많고, 계책은 몇 개뿐입니다. 적의 다음 움직임이 모두 보이는, 운 없는 전술 퍼즐."><meta property="og:image" content="https://rustyhaa.github.io/strategist/thumb.jpg">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="책사"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2327343c'/%3E%3Cpath d='M20 52V12M20 14h28l-8 9 8 9H20' fill='%23ff6b52' stroke='%23ff6b52' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#27343c">
@@ -61,5 +63,12 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 <section id="list" class="screen"><h2>전장 고르기</h2><p></p><div class="scroll"></div><button id="lback" class="sub">닫기</button></section>
 <section id="menu" class="screen"><h2>잠시 물러서기</h2><p id="hintp"></p><div class="foot"><button id="resume" class="main">이어서 하기</button><button id="bhint" class="sub">훈수 듣기</button><button id="redo" class="sub">이 싸움을 처음부터</button><button id="mlist" class="sub">전장 고르기</button><button id="mquit" class="sub">나가기</button></div><p id="sync"></p></section>
 <script type="module" src="./main.js"></script>
+<script>
+// 설치와 오프라인: 화면을 다 띄운 뒤에 등록하고, 새 판은 받아 두었다가 다음에 열 때 쓴다
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then(r => {
+  const go = w => w && (w.state === 'installed' ? w.postMessage('go') : w.addEventListener('statechange', () => w.state === 'installed' && w.postMessage('go')));
+  go(r.waiting); go(r.installing); r.addEventListener('updatefound', () => go(r.installing)); r.update().catch(() => { });
+}).catch(() => { }));
+</script>
 </body>
 </html>

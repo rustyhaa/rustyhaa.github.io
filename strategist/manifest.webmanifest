@@ -1,0 +1,33 @@
+{
+ "id": "/strategist/",
+ "name": "책사",
+ "short_name": "책사",
+ "description": "적은 많고, 계책은 몇 개뿐입니다. 적의 다음 움직임이 모두 보이는, 운 없는 전술 퍼즐.",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#27343c",
+ "theme_color": "#27343c",
+ "icons": [
+  {
+   "src": "./icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
