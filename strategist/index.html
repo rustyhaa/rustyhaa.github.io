@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>책사</title>
+<meta name="description" content="적은 많고, 계책은 몇 개뿐입니다. 적의 다음 움직임이 모두 보이는, 운 없는 전술 퍼즐.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rustyhaa.github.io/strategist/">
+<meta property="og:title" content="책사"><meta property="og:description" content="적은 많고, 계책은 몇 개뿐입니다. 적의 다음 움직임이 모두 보이는, 운 없는 전술 퍼즐."><meta property="og:image" content="https://rustyhaa.github.io/strategist/thumb.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2327343c'/%3E%3Cpath d='M20 52V12M20 14h28l-8 9 8 9H20' fill='%23ff6b52' stroke='%23ff6b52' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#27343c">
+<style>
+/* Pretendard에서 쓰는 글자만 추려 이름을 바꾼 글꼴. 사용 허락은 LICENSES.txt */
+@font-face{font-family:"Game Sans KR";font-weight:400;src:url(./p400.woff2) format("woff2")}
+@font-face{font-family:"Game Sans KR";font-weight:700;src:url(./p700.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#18222a;--ink:#f4efe2;--dim:#b9c3c4;--fire:#ff8d45;--red:#ff7458;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;overflow:hidden;background:#27343c;color:var(--ink);font:400 16px/1.5 "Game Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}p{text-wrap:balance;word-break:keep-all}[hidden]{display:none!important}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:fixed;left:0;right:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;pointer-events:none}.bar.on{opacity:1;visibility:visible;transition:opacity .4s}.bar.on button{pointer-events:auto}
+#top{top:0;padding:calc(8px + var(--t)) 8px 22px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;background:linear-gradient(#18222ae6,#18222a00)}
+#top b{font-size:17px}#info{display:flex;gap:14px;font-size:15px;align-items:center;color:var(--ink)}#info span{display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}#wind svg{transition:transform .5s}
+#top .r{display:flex}#top .r button{width:44px;height:44px;display:grid;place-items:center}
+#low{bottom:0;padding:26px 14px calc(14px + var(--b));background:linear-gradient(#18222a00,#18222af0 26%);display:grid;gap:9px;justify-items:center}
+#tip{min-height:46px;display:grid;place-content:center;text-align:center;font-size:15px;line-height:1.45;max-width:27em;word-break:keep-all;text-wrap:balance;text-shadow:0 1px 6px #0d1419}#tip b{font-size:16px;display:block}
+#cards{display:flex;gap:8px;width:min(100%,460px)}#cards button{flex:1;min-height:70px;border-radius:12px;background:#33434df2;display:grid;justify-items:center;align-content:center;gap:2px;font-weight:700;font-size:15px;position:relative;transition:transform .15s,background .15s}
+#cards button.sel{background:var(--ink);color:#1b242b;transform:translateY(-5px)}#cards button[disabled]{opacity:.32}#cards i{position:absolute;right:8px;top:5px;font-style:normal;font-size:14px;font-variant-numeric:tabular-nums}
+#acts{display:grid;grid-template-columns:56px 1fr;gap:8px;width:min(100%,460px)}#undo{min-height:54px;border-radius:12px;background:#33434df2;display:grid;place-items:center}#undo[disabled]{opacity:.35}
+.main{min-height:54px;border-radius:12px;background:var(--fire);color:#22130a;font-weight:700;font-size:18px;width:100%;padding:0 18px}.main[disabled]{background:#4b5a63;color:#c3cccd}.main.wait{background:#e9e1cd;color:#1b242b}
+.sub{min-height:46px;font-size:16px}#bday{min-height:54px;border-radius:12px;background:#33434df2;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:16px}#bday b{font-size:17px}#bday svg{width:16px;height:16px;color:#7e8b90}#bday svg.on{color:var(--red);fill:var(--red)}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}#tags i{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px;border-radius:50%;display:grid;place-items:center;background:#d8371f;box-shadow:0 0 0 2px #fff3e0}#tags i svg{width:14px;height:14px;stroke-width:3.4;color:#fff}#tags i.d{width:44px;height:22px;margin:-11px -22px;border-radius:6px;background:#26355cf0;box-shadow:0 0 0 1.5px #aebbe0;font-style:normal;font-size:12px;font-weight:700;letter-spacing:-.04em}#tags i.c{background:#18222a;box-shadow:0 0 0 2px var(--red)}#tags i.c svg{color:var(--red)}
+#big{position:fixed;left:0;right:0;top:27%;text-align:center;font-weight:700;font-size:clamp(38px,11vw,68px);letter-spacing:-.03em;pointer-events:none;opacity:0;text-shadow:0 2px 18px #180d08,0 0 4px #180d08}#big.n{font-size:clamp(64px,20vw,120px)}#big.on{animation:big 1.7s cubic-bezier(.2,1.4,.4,1) both}@keyframes big{0%{opacity:0;transform:scale(1.7)}16%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(24px + var(--t)) 20px calc(22px + var(--b));opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s,visibility 0s .5s}.screen.on{opacity:1;visibility:visible;transition:opacity .6s}.screen.on button,.screen.on .scroll{pointer-events:auto}
+.two{display:flex}.two button{flex:1}#menu #sync{font-size:14px;color:var(--dim);margin:10px 0 0}.foot{margin-top:auto;display:grid;gap:8px;width:min(100%,400px)}
+#title{background:linear-gradient(#18222af2,#18222a00 44%,#18222a00 62%,#18222af2)}#title h1{font-size:clamp(76px,23vw,132px);margin-top:min(6vh,54px)}#title p{margin-top:12px;font-size:18px}
+#brief,#end{background:linear-gradient(#18222af2 8%,#18222a00 42%,#18222a00 60%,#18222af5)}#brief small{font-size:15px;color:var(--dim);margin-top:4vh}#brief h2,#end h2{font-size:clamp(32px,9vw,48px);margin-top:6px}#brief p{white-space:pre-line}#brief p,#end p{margin-top:10px;font-size:17px;max-width:22em}#end h2{margin-top:5vh}
+#fl{display:flex;gap:10px;margin-top:14px}#fl svg{width:34px;height:34px;color:#7e8b90}#fl svg.on{color:var(--red);fill:var(--red)}
+#new{display:grid;gap:8px;margin-bottom:4px}#new section{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;text-align:left;background:#26343df5;border-radius:14px;padding:12px 16px}#new svg{width:40px;height:40px;color:var(--fire)}#new .foe svg{color:#aebbe0}#new b{font-size:18px}#new div{font-size:15px;line-height:1.45;word-break:keep-all}
+#list,#menu{background:#18222af5}#list h2{font-size:28px}#list .scroll{overflow-y:auto;width:min(100%,440px);flex:1;margin:14px 0 10px;text-align:left;touch-action:pan-y}#list h3{font-size:15px;color:var(--dim);font-weight:400;margin:14px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{min-height:68px;border-radius:12px;background:#2f3f49;padding:8px 6px;font-weight:700;font-size:14px;line-height:1.3;word-break:keep-all}.grid button[disabled]{opacity:.35}.grid button.now{background:var(--fire);color:#22130a}.grid span{display:block;height:14px;margin-top:3px}.grid svg{width:13px;height:13px;color:#71818a}.grid svg.on{color:var(--red);fill:var(--red)}
+#menu{justify-content:center}#menu h2{font-size:30px;margin-bottom:14px}#menu p{max-width:24em;margin-bottom:16px;font-size:16px}#menu .foot{margin:0}
+@media(max-height:560px){.screen{padding:calc(12px + var(--t)) 20px calc(12px + var(--b))}#title h1{font-size:72px;margin-top:0}#title p{margin-top:4px}#brief small{margin-top:0}#brief h2,#end h2{font-size:28px;margin-top:0}#brief p{white-space:pre-line}#brief p,#end p{margin-top:4px;font-size:15px}#fl{margin-top:6px}#fl svg{width:24px;height:24px}#new section{padding:7px 14px}#new{grid-auto-flow:column}
+#low{left:auto;right:0;top:calc(56px + var(--t));width:300px;background:none;align-content:end;padding:0 12px calc(12px + var(--b))}#cards{flex-wrap:wrap}#cards button{flex:1 0 45%;min-height:58px}#cards svg{width:22px;height:22px}#brief .foot,#end .foot{width:min(100%,520px)}#big{right:300px}.grid{grid-template-columns:repeat(4,1fr)}#list .scroll{width:min(100%,640px)}#menu h2{font-size:26px;margin-bottom:6px}#menu p{margin-bottom:12px;font-size:15px}#menu .foot{width:min(100%,560px);grid-template-columns:1fr 1fr}#menu .main{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="전장. 계책을 고른 뒤 칸을 누릅니다."></canvas>
+<div id="tags"></div>
+<div id="top" class="bar"><div><b id="name"></b><div id="info"><span id="wind"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2.600"><path d="M12 20V4M6 10l6-6 6 6"/></svg>바람</span><span id="foes"></span><span id="turn"></span></div></div><div class="r"><button id="mute" aria-label="소리 켜기 끄기"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="w" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button><button id="bmenu" aria-label="메뉴"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div></div>
+<div id="big" aria-live="polite"></div>
+<div id="low" class="bar"><div id="tip" aria-live="polite"></div><div id="cards"></div><div id="acts"><button id="undo" aria-label="한 수 무르기"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9 7L4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-3"/></svg></button><button id="go" class="main"></button></div></div>
+<section id="title" class="screen"><h1>책사</h1><p>적은 많고, 계책은 몇 개뿐입니다</p><div class="foot"><button id="start" class="main"></button><button id="bday" hidden><b></b><span></span></button><button id="blist" class="sub">전장 고르기</button></div></section>
+<section id="brief" class="screen"><small></small><h2></h2><p></p><div class="foot"><div id="new"></div><button id="fight" class="main">싸움터로</button><div class="two"><button id="bback" class="sub">돌아가기</button><button id="anew" class="sub" hidden>처음부터</button></div></div></section>
+<section id="end" class="screen"><h2></h2><div id="fl"></div><p></p><div class="foot"><button id="next" class="main"></button><button id="retry" class="sub"></button></div></section>
+<section id="list" class="screen"><h2>전장 고르기</h2><p></p><div class="scroll"></div><button id="lback" class="sub">닫기</button></section>
+<section id="menu" class="screen"><h2>잠시 물러서기</h2><p id="hintp"></p><div class="foot"><button id="resume" class="main">이어서 하기</button><button id="bhint" class="sub">훈수 듣기</button><button id="redo" class="sub">이 싸움을 처음부터</button><button id="mlist" class="sub">전장 고르기</button><button id="mquit" class="sub">나가기</button></div><p id="sync"></p></section>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
