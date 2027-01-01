@@ -34,11 +34,11 @@ function patch(a,b){
 }
 for(const t of ['click','input','change','mousemove'])app.addEventListener(t,e=>{
   for(let el=e.target;el&&el!==app;el=el.parentNode)if(el.on&&el.on[t]){el.on[t]({target:e.target,currentTarget:el,clientX:e.clientX});return}});
-/* 주소 뒤 #상품/화면 으로 바로 열 수 있다 */
-const read=()=>{const [id,scr]=location.hash.slice(1).split('/');return {...(ITEMS.some(p=>p.id===id)&&{id}),...(STEP.some(s=>s[0]===scr)&&{scr})}};
+/* 주소 뒤 #상품/자리 로 바로 열 수 있다. 자리는 in, stock, pick, out */
+const read=()=>{const o={at:''};for(const x of location.hash.slice(1).split('/')){if(BASE.some(p=>p.id===x))o.id=x;if(PART.includes(x))o.at=x}return o};
 const flow=new Flow(()=>{
   const f=document.createDocumentFragment();kids(tpl,flow.renderVals(),f);patch(app,f);
-  const h='#'+flow.state.id+'/'+flow.state.scr;if(location.hash!==h)history[flow.shown&&flow.shown!==flow.state.scr?'pushState':'replaceState'](null,'',h);flow.shown=flow.state.scr;
+  const h='#'+flow.state.id+(flow.state.at?'/'+flow.state.at:'');if(location.hash!==h)history.replaceState(null,'',h);
 });
-addEventListener('popstate',()=>{const o=read();flow.shown=o.scr||flow.shown;flow.setState(o)});
-flow.setState(read());
+const open=()=>{const o=read();flow.setState(o);const el=o.at&&document.getElementById('at-'+o.at);if(el)el.scrollIntoView({block:'center'})};
+addEventListener('hashchange',open);open();document.fonts.ready.then(()=>{if(flow.state.at)document.getElementById('at-'+flow.state.at).scrollIntoView({block:'center'})});
