@@ -1,72 +1,117 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>박성하 | 재고 문제를 도구로 푸는 SCM 기획자</title>
-<meta name="description" content="이마트 SCM. 점포에서 6년, 본사에서 9년째 재고를 보고 있습니다.">
+<title>박성하 | 이마트 전체 업태의 공급망 운영 기준을 설계한 SCM 기획자</title>
+<meta name="description" content="점포 6년, 본사 SCM 9년을 일했습니다. 이마트, 트레이더스, 노브랜드, 에브리데이의 재고를 관리했습니다.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://rustyhaa.github.io/">
-<meta property="og:title" content="박성하 | 재고 문제를 도구로 푸는 SCM 기획자">
-<meta property="og:description" content="이마트 SCM. 점포에서 6년, 본사에서 9년째 재고를 보고 있습니다.">
+<meta property="og:title" content="박성하 | 이마트 전체 업태의 공급망 운영 기준을 설계한 SCM 기획자">
+<meta property="og:description" content="점포 6년, 본사 SCM 9년을 일했습니다. 이마트, 트레이더스, 노브랜드, 에브리데이의 재고를 관리했습니다.">
 <meta property="og:image" content="https://rustyhaa.github.io/img/share.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#cacfd4;--ink:#1d2429;--sub:#3f4a52;--line:#9da7af;--hot:#e8431f;--deep:#a82c10}
+:root{color-scheme:light;--bg:#cacfd4;--ink:#1d2429;--sub:#3f4a52;--line:#9da7af;--hot:#e8431f;--deep:#a82c10;
+--s:16px;--m:20px;--l:clamp(28px,3.1vw,42px);--xl:clamp(64px,7.6vw,108px)}
 *{box-sizing:border-box;min-width:0;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.in{max-width:1200px;margin:auto;padding-inline:max(5vw,20px)}section{padding-block:clamp(52px,7vw,96px)}
-h1,h2,h3{line-height:1.25;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(33px,4.9vw,58px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:23px}
+body{background:var(--bg);color:var(--ink);font:var(--s)/1.65 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:1200px;margin:auto;padding-inline:max(5vw,20px)}
+h1,h2{font-size:var(--l);line-height:1.3;letter-spacing:-.025em}
 a{color:inherit;text-underline-offset:4px}a:hover{color:var(--deep)}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px;padding-block:22px}header b{font-size:20px}nav{display:flex;gap:24px}nav a{padding:8px 0;text-decoration:none;font-weight:500}
-.top{padding-block:clamp(26px,4vw,52px) clamp(30px,4vw,48px)}.top p{font-size:clamp(17px,1.7vw,20px);margin-top:16px}
-.shelf{height:clamp(300px,42vw,540px);background:url(img/shelf.jpg) 70% 28%/cover}
-.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:13px 24px;border-radius:6px;text-decoration:none}.btn:hover{background:var(--deep);color:#fff}
-.case{display:grid;grid-template-columns:5fr 6fr;gap:20px clamp(28px,5vw,72px)}.case p+p{margin-top:12px}
-#chart{display:block;width:100%;height:clamp(230px,28vw,330px);margin:36px 0 10px}.key{font-size:15px;color:var(--sub)}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}.tools a{text-decoration:none;display:block}.tools img{display:block;width:100%;height:auto;margin-bottom:14px;-webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent)}
-.tools p{margin-top:6px;font-size:16px;color:var(--sub)}.tools u{display:inline-block;margin-top:10px;font-weight:700}.tools small{display:block;font-size:14px;color:var(--sub)}
-.job{display:grid;grid-template-columns:5fr 6fr;gap:6px clamp(28px,5vw,72px);padding:24px 0;border-top:1px solid var(--line)}.job span{display:block;color:var(--sub);font-size:16px}.jobs{margin-top:30px}
-.posts a{display:block;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(20px,2.2vw,26px);font-weight:700;text-decoration:none;letter-spacing:-.02em;line-height:1.35}.posts{margin:28px 0 14px}
-.end{background:var(--ink);color:#fff}.end .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px 40px}.end p{color:#c3ccd3;margin-top:8px}.end .btn{background:var(--hot);color:#1d1310;font-size:19px;padding:16px 30px}.end .btn:hover{background:#fff}
-.who{display:flex;align-items:center;gap:20px}.sw{display:flex;background:#aeb7be;border-radius:8px;padding:4px}.sw button{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:none;border:0;border-radius:5px;padding:7px 16px;cursor:pointer}.sw button[aria-pressed=true]{background:var(--ink);color:#fff}
-[hidden]{display:none!important}
-@media(max-width:900px){.tools{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.case,.job{grid-template-columns:1fr}nav{width:100%}.who{width:100%;justify-content:space-between}.tools{gap:30px 18px}.tools h3{font-size:20px}}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px;padding-block:20px}
+.who{display:flex;align-items:center;gap:20px}header b{font-size:var(--m)}
+.sw{display:flex;background:#aeb7be;border-radius:8px;padding:4px}.sw button{font:700 var(--s)/1.65 "IBM Plex Sans KR",sans-serif;color:var(--ink);background:none;border:0;border-radius:5px;padding:6px 16px;cursor:pointer}.sw button[aria-pressed=true]{background:var(--ink);color:#fff}[hidden]{display:none!important}
 
+.con{display:flex;flex-wrap:wrap;gap:10px}.con .btn{border:2px solid var(--ink);padding:11px 20px}.con .ghost{background:none;color:var(--ink)}.intro{display:grid;gap:20px 48px;padding-block:clamp(20px,3vw,40px) clamp(24px,3vw,40px)}
+:is(#m-work,#m-career) :is(p,dd,span){text-wrap:pretty}.intro p{max-width:940px;font-size:var(--m);line-height:1.55;margin-top:12px;color:var(--sub)}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:13px 24px;border-radius:6px;text-decoration:none}.btn:hover{background:var(--deep);color:#fff}
+.num{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px clamp(28px,5vw,72px);align-items:start;border-top:2px solid var(--ink);padding:10px 0 14px;text-decoration:none}
+.num{position:relative}.num:after{content:"자세히 +";position:absolute;right:0;top:10px;color:var(--sub);line-height:1.5}.num[aria-expanded=true]:after{content:"접기 −"}.num[aria-expanded=true] span{display:none}.num:hover b{color:var(--deep)}.js section.case[id^=case]:not(.open){display:none}section.case[id^=case]{padding-block:0 clamp(28px,4vw,56px)}section.case .body{margin:16px 0 0}#m-work #more{padding-top:0;padding-bottom:clamp(36px,4vw,56px)}.num em{display:block;line-height:1.5}.num strong{font-size:var(--xl);line-height:1.12;letter-spacing:-.05em;font-weight:700}
+.num small{display:block;font-size:var(--s);line-height:1.5;letter-spacing:0;font-weight:500}.num em{font-style:normal;font-weight:700;color:var(--deep)}.num b{font-size:var(--m);line-height:1.4;display:block}.num span{display:block;color:var(--sub);margin-top:2px;line-height:1.5}
+.case{padding-block:clamp(48px,6vw,88px)}.meta{color:var(--sub);margin-bottom:6px}.meta b{color:var(--deep);margin-right:12px}
+.body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(28px,5vw,72px);margin:clamp(24px,3vw,40px) 0}.cap{font-size:var(--m);font-weight:700}.fig{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:clamp(20px,3vw,44px);margin:12px 0 14px}
+.fig b{font-weight:500;line-height:1.4;display:block}.fig .n{font-size:var(--l);font-weight:700;line-height:1.3}.hot{color:var(--deep)}
+.fig svg{display:block;width:100%;height:auto;margin-top:14px}
+.note{color:var(--sub)}
+dl div{border-top:1px solid var(--line);padding:14px 0 16px}dt{color:var(--deep)}
+dt{font-weight:700;font-size:var(--m);line-height:1.5}dd{font-size:var(--m);line-height:1.5}h2{text-wrap:balance}
+summary{cursor:pointer;font-weight:700;font-size:var(--m);line-height:1.5}.job{border-top:1px solid var(--line)}#m-career .case{padding-top:clamp(20px,3vw,40px)}#chart{margin:16px 0 8px}
+ol{list-style:none;padding:0 0 12px}li{display:grid;grid-template-columns:170px 1fr;gap:2px 20px;padding:12px 0}li b{color:var(--sub);font-weight:500}
+.case+.case{padding-top:0}
+.bars{margin:10px 0 14px}.bars p{display:flex;align-items:baseline;gap:12px}.bars b{font-weight:500}.bars .n{font-size:var(--l);font-weight:700;line-height:1.3}.bars i{display:block;height:36px;background:#aab3ba;margin:4px 0 16px}.bars i.on{background:var(--hot)}
+.key{display:flex;gap:24px;margin:6px 0 4px}.key b{font-weight:500}.key b:before{content:"";display:inline-block;width:24px;height:4px;margin-right:8px;vertical-align:middle;background:#7d8890}.key .k1:before{background:var(--hot)}
+#steps{display:block;width:100%;height:330px;margin-bottom:10px}#chart{display:block;width:100%;height:clamp(200px,24vw,290px);margin:28px 0 10px}
+.jobs{margin-top:28px;border-bottom:1px solid var(--line)}.job{border-bottom:0}.job summary{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 20px;gap:2px clamp(20px,4vw,56px);align-items:center;list-style:none;padding:14px 0}.job summary::-webkit-details-marker{display:none}
+.job summary span{display:block;font-size:var(--s);font-weight:400;color:var(--sub)}.job em{font-style:normal;font-weight:500}a.job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 20px;gap:2px clamp(20px,4vw,56px);align-items:center;border-top:1px solid var(--line);padding:14px 0;text-decoration:none}a.job b span{display:block;font-size:var(--s);font-weight:400;color:var(--sub)}a.job i{font-style:normal;text-align:right;color:var(--sub)}a.job:hover b{color:var(--deep)}a.job :is(b,em){font-size:var(--m);line-height:1.5}.job summary:after{content:"+";text-align:right;color:var(--sub)}.job[open] summary:after{content:"−"}.job summary:hover b,.links a:hover b{color:var(--deep)}.job li{grid-template-columns:84px 1fr;padding:6px 0;max-width:820px}
+.lead1{font-size:var(--m);line-height:1.5;margin-top:10px}.grp{font-size:var(--m);margin-top:40px}.grp+div{margin-top:10px}.back{margin-bottom:16px}.big{display:block;border-block:2px solid var(--ink);padding:18px 0;text-decoration:none}.big b{font-size:var(--l);line-height:1.3}.big b:after{content:" →"}.big span{display:block;color:var(--sub)}.big:hover b{color:var(--deep)}.links b{font-size:var(--m);line-height:1.5}.go{margin:20px 0 0}.links{margin-top:28px}.links a{display:block;border-top:1px solid var(--line);padding:16px 0;text-decoration:none}.links span{display:block;color:var(--sub)}
+
+@media(min-width:701px){.num strong{display:flex;align-items:flex-end;gap:14px;white-space:nowrap}.num small{white-space:normal;line-height:1.35;padding-bottom:22px}}
+@media(max-width:700px){:root{--m:18px;--l:clamp(20px,6.6vw,26px);--xl:58px}.pc{display:none!important}header{padding-block:12px}.who{width:100%;justify-content:space-between}
+.intro{gap:16px;padding-block:14px 22px}.intro p{font-size:var(--s);line-height:1.6;margin-top:8px}h1,h2{line-height:1.35}.con{gap:8px 3vw;align-items:center}.con .btn{padding:8px}.con .ghost{border:0;padding:10px 2px;text-decoration:underline;text-underline-offset:5px}
+
+.num{grid-template-columns:1fr auto;gap:0 12px;padding:12px 0 14px}.num div{display:contents}.num em{grid-area:1/1;line-height:1.5}.num strong{grid-area:2/1/3/3;display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 12px;line-height:1.15}.num small{flex:1;min-width:110px;line-height:1.4;padding-bottom:10px}.num b{grid-area:3/1/4/3}.num span{display:none}
+.num:after{position:static;grid-area:1/2}
+.case{padding-block:28px}section.case[id^=case]{padding-block:0 24px}.body{grid-template-columns:1fr;gap:16px;margin:12px 0 16px}.fig{gap:16px;margin:8px 0}.fig svg{margin-top:6px;max-width:150px}.bars i{height:24px;margin:2px 0 10px}#steps{height:190px}#chart{display:none}
+dt,dd,li{line-height:1.6}dd{font-size:var(--s)}#m-work dl div{padding:10px 0}
+li{grid-template-columns:1fr;padding:8px 0}.job li{grid-template-columns:1fr;padding:4px 0 8px}
+.job summary,a.job{grid-template-columns:1fr 20px;padding:11px 0}:is(.job summary,a.job) b{grid-area:1/1}.job em{grid-area:2/1}a.job em,.job summary em{font-size:var(--s);color:var(--deep)}.job summary:after,a.job i{grid-area:1/2/3/3}
+.job summary span,a.job b span{line-height:1.5}.lead1{font-size:var(--s);line-height:1.6}.grp{margin-top:26px}.back{margin-bottom:8px}#m-career .case{padding-top:8px}
+.big{padding:12px 0}.links{margin-top:12px}.links a{padding:11px 0}.links span{line-height:1.5}}
+/* 집에서 */
+#m-home{font-size:17px}#m-home section{padding-block:clamp(52px,7vw,96px)}#m-home section+section{padding-top:0}
+#m-home :is(h1,h2,h3){line-height:1.25;letter-spacing:-.025em;text-wrap:balance}#m-home h1{font-size:clamp(33px,4.9vw,58px)}#m-home h2{font-size:clamp(28px,3.4vw,40px)}#m-home h3{font-size:23px}
+#m-home .top{padding-block:clamp(26px,4vw,52px) clamp(30px,4vw,48px)}#m-home .top p{font-size:clamp(17px,1.7vw,20px);margin-top:16px}
 .kids{display:block;width:100%;height:clamp(300px,50vw,660px);object-fit:cover;object-position:50% 45%}
 .row{display:grid;grid-template-columns:5fr 6fr;gap:6px clamp(28px,5vw,72px);padding:26px 0;border-top:1px solid var(--line)}
 .cast{display:grid;grid-template-columns:1fr 1fr;gap:44px 36px}.ch{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:22px;align-items:center}.pose{height:300px;display:flex;align-items:flex-end;justify-content:center}.pose img{max-height:100%;max-width:100%}.ch p{margin-top:8px}
-.ch h3{font-size:32px}.lead{margin:12px 0 36px}.ch dl{margin-top:10px}.ch dl div{padding:12px 0;border-top:1px solid var(--line)}.ch dt{font-weight:700}.ch dd{margin:0}.ch .ml{margin-top:18px;font-weight:700}.moods{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.moods button{font:500 16px "IBM Plex Sans KR",sans-serif;color:var(--ink);background:#aeb7be;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}.moods button[aria-pressed=true]{background:var(--ink);color:#fff}
+#m-home .ch h3{font-size:32px}.lead{margin:12px 0 36px}.ch dl{margin-top:10px}.ch dl div{padding:12px 0;border-top:1px solid var(--line)}.ch dt{font-weight:700}.ch dd{margin:0}.ch .ml{margin-top:18px;font-weight:700}.moods{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.moods button{font:500 16px "IBM Plex Sans KR",sans-serif;color:var(--ink);background:#aeb7be;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}.moods button[aria-pressed=true]{background:var(--ink);color:#fff}
 .cuts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 20px}.cuts img{width:100%;height:auto;display:block}
 .pod{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(28px,5vw,72px);align-items:start}.pod audio{width:100%;margin:12px 0 18px}.lk{display:flex;flex-wrap:wrap;gap:6px 28px;font-weight:700}
 @media(max-width:900px){.cast{grid-template-columns:1fr}}
 @media(max-width:700px){.row,.pod{grid-template-columns:1fr}.cuts{grid-template-columns:1fr 1fr}.ch{grid-template-columns:1fr;gap:14px}.pose{height:240px}.kids{object-position:50% 45%}}
 </style></head><body>
-<header class="in"><div class="who"><b>박성하</b><div class="sw" role="group" aria-label="보기 전환"><button data-m="work" aria-pressed="true">회사에서</button><button data-m="home" aria-pressed="false">집에서</button></div></div><nav><a href="#work">만든 것</a><a href="#career">해 온 일</a><a href="#write">쓴 글</a><a href="#contact">연락</a></nav></header>
+<header class="in"><div class="who"><b>박성하</b><div class="sw" role="group" aria-label="보기 전환"><button data-m="work" aria-pressed="true">회사에서</button><button data-m="home" aria-pressed="false">집에서</button></div></div></header>
 <main id="m-work">
-<div class="in top"><h1>현장에서 겪은 재고 문제를,<br>데이터로 찾아 직접 도구로 만듭니다</h1><p>이마트 SCM. 점포에서 6년, 본사에서 9년째 재고를 보고 있습니다.</p></div>
-<div class="shelf" role="img" aria-label="상자로 가득 찬 선반에 빈칸 하나가 빨갛게 보이는 그림"></div>
-
-<section id="work"><div class="in"><div class="case"><h2>하루 28개씩 팔리던 식품이 43일 동안 0개였습니다</h2>
-<div><p>월마트가 공개한 실제 판매 기록입니다. 같은 기간 다른 점포에서는 평소처럼 팔렸습니다. 살 사람은 있는데 이 점포 매대에만 상품이 없었던 건 아닌지, 가서 확인해 볼 만한 사례입니다.</p>
-<p>재고 숫자 없이 판매 기록만으로 이런 상품을 골라내고, 며칠째에 확인하러 가야 하는지 계산하는 도구를 만들었습니다.</p></div></div>
-<svg id="chart" role="img" aria-label="43일 동안 판매가 0이었던 그래프"></svg>
-<p class="key">막대는 이 점포의 하루 판매량, 선은 다른 점포들의 판매 흐름</p>
-<p style="margin-top:22px"><a class="btn" href="stockcheck/docs/">멈춘 상품 찾기</a></p></div></section>
-
-<section style="padding-top:0"><div class="in"><h2>재고가 들어와서 나갈 때까지</h2><div class="tools" id="tools"></div></div></section>
-
-<section id="career" style="padding-top:0"><div class="in"><h2>이마트에서 해 온 일</h2><div class="jobs">
-<div class="job"><h3>장부엔 있는데 매대엔 없는 재고 찾기<span>단독 오너</span></h3><p>점포가 먼저 확인할 상품을 골라 주는 기준을 만들어 전 점포에 적용했습니다. 재고를 0으로 바로잡은 상품은 발주가 다시 나간 비율이 확인하지 않은 상품의 4배였습니다.</p></div>
-<div class="job"><h3>박스 대신 낱개로 보내는 센터<span>실무 PM, 센터 운영 총괄</span></h3><p>약 130개 점포에 상품을 낱개로 보내는 센터를 운영했습니다. 월요일마다 주문이 몰리는 원인을 찾아 재고일수를 조정했고, 요일별 물량 편차를 약 57% 줄였습니다. 하루 22시간 돌던 출하는 9시간 정시 마감으로 바꿨습니다.</p></div>
-<div class="job"><h3>안 팔리는 재고 자동 처분<span>실무 PM</span></h3><p>처분 기준을 8개 유형으로 정리해 매주 자동으로 돌아가게 했습니다. 할인 단계를 나눈 뒤 2023년 2~5월 처분 손실이 1년 전보다 약 42% 줄었습니다.</p></div>
-<div class="job"><h3>폐기될 상품 다시 팔기<span>실무 PM</span></h3><p>버려질 상품을 전문업체가 사서 다시 팔 수 있게 기준과 절차를 만들었습니다. 2024년 5월부터 2026년 7월까지 34.5억 원어치가 다시 팔렸습니다.</p></div>
-<div class="job"><h3>재고를 옮기고 나누는 AI 에이전트<span>현업 리드, 사내 AI 해커톤 본선</span></h3><p>업무 기준을 설계한 점포 간 재고 이동 에이전트가 베타 운영 중입니다. 동료와 둘이 만든 재고 배분 에이전트는 사내 해커톤 135팀 중 본선 18팀에 올랐습니다.</p></div>
-</div></div></section>
-
-<section id="write" style="padding-top:0"><div class="in"><h2>쓴 글</h2><div class="posts">
-<a href="https://brunch.co.kr/@50b727d02385400/12">재고는 누구의 책임인가</a>
-<a href="https://brunch.co.kr/@50b727d02385400/13">SCM은 이음매의 일이다</a>
-<a href="https://brunch.co.kr/@50b727d02385400/10">새벽배송, 돈은 속도에서 안 난다</a></div>
-<a href="https://brunch.co.kr/@50b727d02385400" style="font-weight:700">브런치에서 전체 글 보기</a></div></section>
-
+<div class="in"><div class="intro"><div><h1>이마트 전체 업태의<br>공급망 운영 기준을 설계했습니다.</h1>
+<p>점포&nbsp;6년, 본사&nbsp;SCM&nbsp;9년을 일했습니다.</p></div>
+<div class="con"><a class="btn" href="mailto:xkoreada@gmail.com">xkoreada@gmail.com</a><a class="btn ghost" href="https://brunch.co.kr/@50b727d02385400">브런치</a><a class="btn ghost" href="https://www.linkedin.com/in/sungha-park-8aa88a234">링크드인</a></div></div>
+</div>
+<div class="in"><a class="num" href="#case1" role="button"><strong>44%<small>바로잡은 상품의 발주 재개 비율, 그냥&nbsp;둔 상품은 10%</small></strong><div><em>점포 재고와 발주</em><b>발주를 막는 재고 오류를 찾는 기준을 만들어 이마트 전 점포에 적용했습니다</b><span>모두 확인하게 하지 않고, 의심되는 상품만 점수로 골라 점포에 보냈습니다.</span></div></a>
+<section class="case" id="case1"><p class="meta">단독 오너, 2025&nbsp;~&nbsp;2026년</p>
+<div class="body"><div class="pic"><p class="cap">발주 재개 비율, 2026년 11월 3주</p><div class="fig"><div><b>그냥 둔 상품</b><div class="n">10%</div><svg viewBox="0 0 200 200" role="img" aria-label="100개 중 10개에 발주가 다시 나감" data-n="10"></svg></div>
+<div><b>재고를 바로잡은 상품</b><div class="n hot">44%</div><svg viewBox="0 0 200 200" role="img" aria-label="100개 중 44개에 발주가 다시 나감" data-n="44"></svg></div></div>
+<p class="note">무작위로 나눠서 비교한 것은 아닙니다.</p></div>
+<dl><div><dt>문제</dt><dd>매대는 비었는데 전산에는 재고가 남아 있는 상품이 있었습니다. 이런 상품에는 자동발주가 나가지 않습니다.</dd></div><div><dt>판단</dt><dd>다 확인하게 하지 않고, 의심되는 상품만 점수로 골라 점포에 보냈습니다. 일이 늘었다는 점포 의견을 받아서 확인할 양도 조정했습니다.</dd></div><div><dt>결과</dt><dd>기획과 설계, 분석을 직접 하고 전 점포에 적용했습니다. 점포가 확인하는 비율을 4주 동안 39%에서 63%로 올렸고, 다시 발주된 상품의 75%가 다음 주에 팔렸습니다. 확인하는 상품이 늘면서 그중 재고가 정말 틀린 상품의 비율이 내려간 것은 남은 문제입니다.</dd></div></dl></div></section></div>
+<div class="in"><a class="num" href="#case2" role="button"><strong>−57%<small>센터 일별 물량 편차, 3주&nbsp;비교</small></strong><div><em>센터 공급</em><b>이마트 약 130개 점포에 공급하는 센터의 물량 쏠림을 줄였습니다</b><span>주문 계산식을 바꿀 수 없어서 요일별 재고일수를 다시 설계했습니다.</span></div></a>
+<section class="case" id="case2"><p class="meta">실무 PM, 센터 운영 총괄, 2020&nbsp;~&nbsp;2023년</p>
+<div class="body"><div class="pic"><p class="cap">센터 일별 물량 편차</p><div class="bars"><p><b>조정 전</b><span class="n">100</span></p><i style="width:100%"></i><p><b>조정 후</b><span class="n hot">43</span></p><i class="on" style="width:43%"></i></div>
+<p class="note">2022년 10월 조정 전과 후를 3주 정도씩 비교했고, 조정 전을 100으로 놓았습니다.</p></div>
+<dl><div><dt>문제</dt><dd>점포에 상품을 낱개로 보내는 센터였습니다. 월요일마다 주문이 몰려서 그날 일할 인원을 맞추기 어려웠습니다.</dd></div><div><dt>판단</dt><dd>주문 계산식은 바꿀 수 없었습니다. 대신 요일별 재고일수를 다시 설계해서 월요일 주문 일부를 전주로 당겼습니다.</dd></div><div><dt>결과</dt><dd>월요일에 몰리던 주문을 나눠서 일별 물량 편차를 절반 아래로 줄였습니다.</dd></div></dl></div></section></div>
+<div class="in"><a class="num" href="#case3" role="button"><strong>−31%<small>2023년 처분 손실, 1년&nbsp;전&nbsp;대비</small></strong><div><em>재고 처분</em><b>할인을 2단계에서 4단계로 다시 설계한 첫해, 이마트의 처분 손실을 줄였습니다</b><span>첫 할인을 50%에서 20%로 낮추고, 14주 동안 네 번으로 나눠 내렸습니다.</span></div></a>
+<section class="case" id="case3"><p class="meta">실무 PM, 2020&nbsp;~&nbsp;2026년</p>
+<div class="body"><div class="pic"><p class="cap">처분할 때 할인율</p><p class="key"><b class="k0">바꾸기 전</b><b class="k1">바꾼 뒤</b></p><svg id="steps" role="img" aria-label="바꾸기 전에는 7주 동안 50%, 65%로 할인했고, 바꾼 뒤에는 14주 동안 20%, 40%, 60%, 80%로 나눠 할인함"></svg>
+<p class="note">2023년 이마트 기준입니다. 상품군마다 할인율이 달라서 평균으로 그렸습니다.</p></div>
+<dl><div><dt>문제</dt><dd>처음부터 반값에 내놓고 7주 안에 치우는 방식이라 손실이 컸습니다.</dd></div><div><dt>판단</dt><dd>첫 할인을 20%로 낮추고, 두 번 하던 할인을 네 번으로 나눠 14주 동안 내리도록 기준을 바꿨습니다.</dd></div><div><dt>결과</dt><dd>기준을 바꾼 첫해인 2023년에 이마트의 처분 손실을 31% 줄였습니다. 처분한 재고는 1년 전보다 늘었습니다. 그 뒤 에브리데이, 트레이더스, 노브랜드로 넓혔고, 2026년 네 업태의 처분 규모는 원가 약 268억&nbsp;원입니다. 에브리데이와 트레이더스의 2025년 4~5월 첫 시행은 팀이 했습니다.</dd></div></dl></div></section></div>
+<section class="in case" id="more"><a class="big" href="#career"><b>전체 경력 보기</b></a></section>
+<section class="in case" id="write"><h2>직접 만든 도구와 쓴 글</h2><div class="links">
+<a href="stockcheck/docs/"><b>멈춘 상품 찾기</b><span>잘 팔리다가 갑자기 안 팔리는 상품을 찾아 줍니다. 월마트가 공개한 데이터로 만들었습니다.</span>
+<svg id="chart" role="img" aria-label="한 점포에서 43일 동안 판매가 0이었던 그래프"></svg><span class="pc">막대는 이 점포에서, 선은 다른 점포들에서 하루에 팔린 수량입니다.</span></a>
+<a href="https://brunch.co.kr/@50b727d02385400/16"><b>딩동 485만 줄, 595건</b><span>브런치, 현업자가 뜯어본 데이터 ②</span></a>
+<a href="https://brunch.co.kr/@50b727d02385400/15"><b>월마트 판매 데이터 5년</b><span>브런치, 현업자가 뜯어본 데이터 ①</span></a></div></section>
+</main>
+<main id="m-career" hidden>
+<section class="in case"><p class="back"><a href="#top">← 대표 사례로 돌아가기</a></p><h1>전체 경력</h1><p class="lead1">2011년 11월부터 2026년 12월까지 점포&nbsp;6년, 본사&nbsp;SCM&nbsp;9년을 일했습니다. 본사에서는 이마트, 트레이더스, 노브랜드, 에브리데이의 재고를 관리했습니다.</p>
+<h2 class="grp">본사 SCM, 2018&nbsp;~&nbsp;2026년</h2><div class="jobs">
+<a class="job" href="#case1"><b>매대는 비었는데 발주가 안 나가는 상품 찾기<span>단독 오너, 이마트, 2025&nbsp;~&nbsp;2026년</span></b><em>발주 재개 비율 44%, 그냥 둔 상품은 10%</em><i>→</i></a>
+<details class="job"><summary><b>재고 이동 추천 AI와 배송 조회 AI<span>현업 리드, 2026년</span></b><em>재고 이동 추천의 절반 이상 즉시 확정</em></summary><ol><li><b>재고 이동</b><span>남는 재고를 어느 점포로 몇 개 옮길지 고르는 기준을 만들고, 사람이 볼 건과 바로 확정할 건을 나눴습니다. 상품 대분류 100여 개에서 매주 수천 건을 추천했고, 2026년 10~11월 베타 운영까지 했습니다.</span></li><li><b>배송 조회</b><span>센터 담당자가 자주 묻는 것과 어떻게 답해야 하는지를 요구사항으로 정리했습니다. 배차, 배송 상태, 늦어진 이유를 한 문장으로 물어보면 답을 볼 수 있습니다.</span></li><li><b>역할</b><span>두 과제 모두 개발은 IT 조직이 맡았습니다.</span></li></ol></details>
+<details class="job"><summary><b>재고를 나눠 주는 AI 에이전트<span>2인 팀, 백엔드와 앱 구현, 2026년</span></b><em>사내 AI 해커톤 135팀 중 본선 18팀</em></summary><ol><li><b>문제</b><span>신상품을 감으로 똑같이 나눠 보내다 보니 안 팔리는 점포에는 재고가 쌓였습니다.</span></li><li><b>한 일</b><span>비슷한 상품이 팔린 실적을 보고 점포별 수량을 계산하게 했습니다. 숫자 계산은 정해 둔 규칙으로 하고, AI에게는 설명만 맡겼습니다.</span></li><li><b>결과</b><span>앱을 완성했고 본선에 올랐습니다.</span></li></ol></details>
+<details class="job"><summary><b>해외 상품 계약 전 재고 검토<span>실무 PM, 세 업태, 2026년</span></b><em>19개국 상품 210건 이상 검토</em></summary><ol><li><b>문제</b><span>해외에서 직접 들여오는 상품은 한번 계약하면 물량을 바꾸기 어렵습니다.</span></li><li><b>한 일</b><span>이마트, 트레이더스, 노브랜드 상품을 검토했습니다. 계약하기 전에 그동안 팔린 양과 재고, 다 파는 데 걸릴 기간을 분석해서 결정 자료를 만들었습니다. 최종 결정은 임원과 팀장이 했습니다.</span></li><li><b>결과</b><span>상품 담당자와 SCM이 같은 자료를 보고 물량을 정하게 됐습니다.</span></li></ol></details>
+<a class="job" href="#case3"><b>안 팔리는 재고 처분 손실 줄이기<span>실무 PM, 이마트에서 네 업태로 확대, 2020&nbsp;~&nbsp;2026년</span></b><em>이마트 처분 손실 −31%</em><i>→</i></a>
+<details class="job"><summary><b>느리게 팔리는 재고와 센터에 오래 남은 재고 줄이기<span>기준 설계와 진도 관리, 2021&nbsp;~&nbsp;2026년</span></b><em>느린 재고 83% 감축, 12개월&nbsp;넘은 센터&nbsp;재고&nbsp;−78.5%</em></summary><ol><li><b>느린 재고</b><span>2021년부터 2026년까지 실무 PM으로 이마트, 트레이더스, 노브랜드를 맡았습니다. 해마다 줄일 재고를 고르고, 상품 담당자와 목표를 정해서 매주 진도를 관리했습니다. 2023년과 2025년에 각각 그해 고른 재고의 83%를 줄였습니다. 2025년 3~8월 진도는 팀이 관리했습니다.</span></li><li><b>센터 재고</b><span>2022년부터 2024년까지 식품 5개월, 상온 8개월처럼 상품군별 보관 기준을 만들어 관리했습니다. 기준을 넘긴 재고는 상품 담당자와 상의해서 행사를 하거나 점포로 내보냈습니다. 12개월 넘은 재고 −78.5%는 2022년 35주와 2023년 35주를 비교한 값입니다.</span></li></ol></details>
+<details class="job"><summary><b>재고 대시보드와 리포트 자동화<span>직접 제작, 2021&nbsp;~&nbsp;2026년</span></b><em>정기 리포트 90% 이상 자동화</em></summary><ol><li><b>문제</b><span>같은 데이터를 부서마다 손으로 뽑아서 따로 보고했습니다.</span></li><li><b>한 일</b><span>지표를 정하고 데이터를 모아서 대시보드를 직접 만들었습니다. 팀에서 자주 조회하는 표도 따로 설계했습니다.</span></li><li><b>결과</b><span>대시보드 30개 이상을 실제 업무에서 계속 썼습니다. 한 번 조회할 때 읽는 데이터도 90% 줄었습니다.</span></li></ol></details>
+<details class="job"><summary><b>폐기될 상품 다시 팔기<span>실무 PM, 내부 운영 총괄, 2024&nbsp;~&nbsp;2026년</span></b><em>34.5억 원어치가 다시 팔림</em></summary><ol><li><b>문제</b><span>포장이 상했거나 반품된 상품은 아직 팔 수 있어도 버렸습니다.</span></li><li><b>한 일</b><span>전문업체와 단가, 정산 조건을 협의했습니다. 어떤 상품을 넘길지, 점포에서 어떻게 검품할지도 정했습니다. 과제는 ESG 부서가 제안했습니다.</span></li><li><b>결과</b><span>34.5억 원은 2024년 5월부터 2026년 7월까지 쌓인 매출입니다. 2024년 5~12월에는 직접 처분할 때보다 23% 더 회수했습니다.</span></li></ol></details>
+<details class="job"><summary><b>신선식품 폐기와 행사 상품 결품 줄이기<span>기준 설계와 운영, 이마트, 2022&nbsp;~&nbsp;2024년</span></b><em>폐기율 3.64%&nbsp;→&nbsp;0.61%, 결품&nbsp;점포&nbsp;2.1%&nbsp;→&nbsp;0.8%</em></summary><ol><li><b>신선식품</b><span>2024년에 발주 기준을 바꿨습니다. 며칠 뒤까지 예상하던 기간을 줄이고, 그날 팔린 양을 중심으로 발주하게 했습니다. 폐기율은 상품 111개로 3주 동안 시험한 결과입니다.</span></li><li><b>행사 상품</b><span>남은 재고가 며칠 치인지 보고, 더 발주해야 할 점포와 상품을 매일 뽑아서 바이어에게 보냈습니다. 결품 점포 비율은 2022년 7월과 10월을 비교한 값입니다.</span></li></ol></details>
+<a class="job" href="#case2"><b>점포에 상품을 낱개로 보내는 센터 운영<span>실무 PM, 센터 운영 총괄, 이마트, 2020&nbsp;~&nbsp;2023년</span></b><em>센터 일별 물량 편차 −57%</em><i>→</i></a>
+<details class="job"><summary><b>전 점포 자동발주 전환<span>실무 구성원, 이마트, 2018&nbsp;~&nbsp;2019년</span></b><em>150개 이상 점포에 적용</em></summary><ol><li><b>문제</b><span>점포마다 하루에 1만~2만 건을 손으로 발주했습니다.</span></li><li><b>한 일</b><span>자동발주에 넣을 상품과 뺄 상품을 나누는 기준을 정리했습니다. 점포 의견도 모아서 시스템을 고치는 데 반영했습니다.</span></li><li><b>결과</b><span>상품 약 3만 개에 적용했습니다. 프로젝트 전체로 보면 점포 재고가 10~15% 정도 줄었고 결품률은 그대로였습니다.</span></li></ol></details></div>
+<h2 class="grp">점포, 2011&nbsp;~&nbsp;2018년</h2><div class="jobs">
+<details class="job"><summary><b>점포 매장 운영<span>매장 영업관리, 이마트, 2011&nbsp;~&nbsp;2018년</span></b><em>신선, 델리, 가공식품 매장 운영</em></summary><ol><li><b>한 일</b><span>매장을 맡아서 발주, 진열, 재고, 폐기, 인력 관리를 했습니다.</span></li></ol></details></div></section>
 </main>
 <main id="m-home" hidden>
 <div class="in top"><h1>오늘 있었던 일이<br>밤이면 동화가 됩니다</h1><p>집에서는 쌍둥이 아빠입니다. 아이들의 하루로 티노와 코코 이야기를 만듭니다.</p></div>
@@ -77,23 +122,25 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 <div class="row"><h3>첫 관객은 냉정했습니다</h3><p>처음 만든 영상을 보여 줬더니 신기해하다가, 금세 다른 걸 보여 달라고 난리였습니다. 아이들에게 티노와 코코는 아직 "공룡이다", "범고래다" 정도였습니다.</p></div>
 <div class="row"><h3>그래도 거의 매일 밤 만들었습니다</h3><p>그날 있었던 일을 AI와 함께 네 컷 만화와 동화로 남겼습니다. 쌓일수록 기록으로만 두기엔 아까웠습니다. 이제는 아이들이 컸을 때 물려줄 이야기로 만들고 있습니다.</p></div>
 </div></section>
-<section style="padding-top:0"><div class="in"><h2>티노와 코코를 소개합니다</h2><p class="lead">둘 다 우리 집 쌍둥이에게서 나왔습니다. 아이들이 좋아하는 동물은 모습이 되고, 매일 밤 적어 둔 하루는 성격이 됐습니다.</p><div class="cast"><div class="ch"><div class="pose"><img src="img/tino_cheer.webp" alt="티노"></div><div><h3>티노</h3><p>공룡 이름을 척척 맞히는 아이에게서 나왔습니다. "내 거야!"부터 외치고, 뜻대로 안 되면 바닥에 드러눕습니다.</p><p class="ml">표정 바꿔 보기</p><div class="moods"><button data-i="tino_cheer" aria-pressed="true">신남</button><button data-i="tino_proud" aria-pressed="false">으쓱</button><button data-i="tino_angry" aria-pressed="false">떼쓰기</button><button data-i="tino_wronged" aria-pressed="false">속상</button></div></div></div><div class="ch"><div class="pose"><img src="img/coco_curious.webp" alt="코코"></div><div><h3>코코</h3><p>범고래를 좋아하는 아이에게서 나왔습니다. 살금살금 다가가 들여다보고, "나도! 나도!" 따라 합니다.</p><p class="ml">표정 바꿔 보기</p><div class="moods"><button data-i="coco_curious" aria-pressed="true">호기심</button><button data-i="coco_cheer" aria-pressed="false">신남</button><button data-i="coco_mischief" aria-pressed="false">장난기</button><button data-i="coco_sulk" aria-pressed="false">억울</button></div></div></div></div></div></section>
-<section style="padding-top:0"><div class="in"><h2>별 터널을 지나 무지개를 찾은 날</h2><div class="cuts"><img src="img/cut1.jpg" alt="손전등 불빛을 올려다보는 티노와 코코" loading="lazy"><img src="img/cut2.jpg" alt="별빛 터널을 기어가는 티노와 코코" loading="lazy"><img src="img/cut3.jpg" alt="까만 종이를 긁어 무지개를 그리는 티노와 코코" loading="lazy"><img src="img/cut4.jpg" alt="완성한 무지개 그림 앞에 엎드린 티노와 코코" loading="lazy"></div><p class="lk"><a href="https://www.instagram.com/tino.and.coco/">인스타그램에서 네 컷 더 보기</a></p></div></section>
-<section style="padding-top:0"><div class="in pod"><div><h2>영어로 듣는 잠자리 동화</h2><p style="margin-top:14px">짧은 동화를 몇 편씩 묶어 팟캐스트로 올립니다. 낭독은 AI 목소리입니다.</p></div>
+<section><div class="in"><h2>티노와 코코를 소개합니다</h2><p class="lead">둘 다 우리 집 쌍둥이에게서 나왔습니다. 아이들이 좋아하는 동물은 모습이 되고, 매일 밤 적어 둔 하루는 성격이 됐습니다.</p><div class="cast"><div class="ch"><div class="pose"><img src="img/tino_cheer.webp" alt="티노"></div><div><h3>티노</h3><p>공룡 이름을 척척 맞히는 아이에게서 나왔습니다. "내 거야!"부터 외치고, 뜻대로 안 되면 바닥에 드러눕습니다.</p><p class="ml">표정 바꿔 보기</p><div class="moods"><button data-i="tino_cheer" aria-pressed="true">신남</button><button data-i="tino_proud" aria-pressed="false">으쓱</button><button data-i="tino_angry" aria-pressed="false">떼쓰기</button><button data-i="tino_wronged" aria-pressed="false">속상</button></div></div></div><div class="ch"><div class="pose"><img src="img/coco_curious.webp" alt="코코"></div><div><h3>코코</h3><p>범고래를 좋아하는 아이에게서 나왔습니다. 살금살금 다가가 들여다보고, "나도! 나도!" 따라 합니다.</p><p class="ml">표정 바꿔 보기</p><div class="moods"><button data-i="coco_curious" aria-pressed="true">호기심</button><button data-i="coco_cheer" aria-pressed="false">신남</button><button data-i="coco_mischief" aria-pressed="false">장난기</button><button data-i="coco_sulk" aria-pressed="false">억울</button></div></div></div></div></div></section>
+<section><div class="in"><h2>별 터널을 지나 무지개를 찾은 날</h2><div class="cuts"><img src="img/cut1.jpg" alt="손전등 불빛을 올려다보는 티노와 코코" loading="lazy"><img src="img/cut2.jpg" alt="별빛 터널을 기어가는 티노와 코코" loading="lazy"><img src="img/cut3.jpg" alt="까만 종이를 긁어 무지개를 그리는 티노와 코코" loading="lazy"><img src="img/cut4.jpg" alt="완성한 무지개 그림 앞에 엎드린 티노와 코코" loading="lazy"></div><p class="lk"><a href="https://www.instagram.com/tino.and.coco/">인스타그램에서 네 컷 더 보기</a></p></div></section>
+<section><div class="in pod"><div><h2>영어로 듣는 잠자리 동화</h2><p style="margin-top:14px">짧은 동화를 몇 편씩 묶어 팟캐스트로 올립니다. 낭독은 AI 목소리입니다.</p></div>
 <div><h3>동물 친구들, 6분</h3><p>코코 머리 위에 앉은 꿩, 양머리 수건, 너구리 가방 이야기</p><audio controls preload="none" src="https://anchor.fm/s/11b75b57c/podcast/play/131423176/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-15%2F4be1803c-e575-d097-a740-7d86c8004af2.mp3" aria-label="동물 친구들 편 듣기"></audio><p class="lk"><a href="https://open.spotify.com/show/01ePyrNVSUIPZSeYrHmJFm">스포티파이에서 듣기</a><a href="https://podcasts.apple.com/us/podcast/tino-coco-bedtime-stories/id6847477391">애플 팟캐스트에서 듣기</a></p></div></div></section>
-<section style="padding-top:0"><div class="in pod"><h2>글자랑 노는 한글 놀이터</h2><div><p>글자를 터뜨리고, 씻기고, 별자리로 잇는 웹 게임입니다. 설치 없이 바로 해 볼 수 있습니다.</p><p style="margin-top:20px"><a class="btn" href="https://rustyhaa.github.io/tinokoko-dino-game/games/">놀이터 가기</a></p></div></div></section>
+<section><div class="in pod"><h2>글자랑 노는 한글 놀이터</h2><div><p>글자를 터뜨리고, 씻기고, 별자리로 잇는 웹 게임입니다. 설치 없이 바로 해 볼 수 있습니다.</p><p style="margin-top:20px"><a class="btn" href="https://rustyhaa.github.io/tinokoko-dino-game/games/">놀이터 가기</a></p></div></div></section>
 </main>
-<section class="end" id="contact"><div class="in"><div><h2>비어 있는 칸이 있다면, 불러 주세요</h2><p>채용이나 협업 제안은 링크드인 메시지로 받습니다.</p></div><a class="btn" href="https://www.linkedin.com/in/sungha-park-8aa88a234">링크드인으로 연락하기</a></div></section>
-<script src="data.js"></script><script>{
-const T=[['pick','flow/#P01/pick','상품 고르기','상품 8개의 재고 부담과 이익을 비교해 먼저 볼 상품을 고릅니다.','1단계'],['in','flow/#P01/in','입고·판매','들어온 물량이 계획대로 팔렸는지 주 단위로 봅니다.','2단계'],['pile','flow/#P01/stock','재고 이력','입고, 판매, 재고, 할인을 한 시간축에 놓고 봅니다.','3단계'],['out','flow/#P01/out','할인 시점 시뮬레이터','행사와 시작 시점을 고르면 언제 다 팔리고 얼마가 남는지 계산합니다.','4단계']];
-const $=i=>document.getElementById(i);
-$('tools').innerHTML=T.map(([k,u,q,d,n])=>`<a href="${u}"><img src="img/${k}.jpg" alt="" width="800" height="540"><h3>${q}</h3><p>${d}</p><u>${n}</u><small>가상 데이터</small></a>`).join('');
-const c=DATA.cases.find(c=>c.product=='FOODS_3_587'),el=$('chart');
-const draw=()=>{if(!el.clientWidth)return;const W=el.clientWidth,H=el.clientHeight,b=H-2,n=c.sales.length,[s,e]=c.gap,m=Math.max(...c.sales),x=i=>i*W/n,y=v=>b-v/m*(b-8),w=Math.max(1.5,W/n-2);
-el.innerHTML=`<rect x="${x(s)}" width="${x(e)-x(s)}" height="${b}" fill="#e8431f"/>`+c.sales.map((v,i)=>v?`<rect x="${x(i)}" y="${y(v)}" width="${w}" height="${b-y(v)}" fill="#f3f5f7"/>`:'').join('')+`<path d="${c.others.map((v,i)=>(i?'L':'M')+(x(i)+w/2).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="#1d2429" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 ${b}H${W}" stroke="#1d2429"/><text x="${x((s+e)/2)}" y="${b-18}" text-anchor="middle" font-weight="700" font-size="${W>600?26:16}" fill="#1d1310">43일, 판매 0</text>`};
-const nav=document.querySelector('nav');
-const mode=(m,top)=>{for(const k of ['work','home'])$('m-'+k).hidden=k!=m;nav.hidden=m!='work';document.querySelectorAll('audio').forEach(a=>a.pause());document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));if(top)scrollTo(0,0)};
-document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.m=='home'?'#home':location.pathname+location.search);mode(b.dataset.m,1)});
-if(location.hash=='#home')mode('home');
-document.querySelectorAll('.moods button').forEach(b=>b.onclick=()=>{const c=b.closest('.ch');c.querySelector('.pose img').src='img/'+b.dataset.i+'.webp';c.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
-new ResizeObserver(draw).observe(el);draw()}</script></body></html>
+<script src="data.js"></script><script>document.querySelectorAll('svg[data-n]').forEach(s=>{let h='';for(let i=0;i<100;i++)h+=`<circle cx="${i%10*20+10}" cy="${(i/10|0)*20+10}" r="7.5" fill="${i<+s.dataset.n?'#e8431f':'#aab3ba'}"/>`;s.innerHTML=h});
+{const $=i=>document.getElementById(i),C=DATA.cases.find(c=>c.product=='FOODS_3_587');
+const draw=()=>{const e=$('steps'),W=e.clientWidth,H=e.clientHeight,b=H-30;if(W){const x=w=>w/14*(W-2)+1,y=p=>b-p/100*(b-14);
+const st=(a,c)=>{let w=0,d='',t='';a.forEach(([p,n],i)=>{d+=(i?'L':'M')+x(w)+' '+y(p)+'H'+x(w+n);t+=`<text x="${x(w+n/2)}" y="${y(p)-10}" text-anchor="middle" font-size="16" font-weight="700" fill="${c[1]}">${p}%</text>`;w+=n});return `<path d="${d}" fill="none" stroke="${c[0]}" stroke-width="5"/>`+t};
+e.innerHTML=`<path d="M0 ${b}H${W}" stroke="#1d2429"/>`+st([[50,4],[65,3]],['#7d8890','#3f4a52'])+st([[20,4],[40,4],[60,3],[80,3]],['#e8431f','#a82c10'])+[[0,'시작','start'],[7,'7주','middle'],[14,'14주','end']].map(([w,t,a])=>`<text x="${x(w)}" y="${H-8}" text-anchor="${a}" font-size="16" fill="#3f4a52">${t}</text>`).join('')}
+const c=$('chart'),w=c.clientWidth;if(!w)return;const h=c.clientHeight,B=h-2,n=C.sales.length,[s,f]=C.gap,m=Math.max(...C.sales),X=i=>i*w/n,Y=v=>B-v/m*(B-8),q=Math.max(1.5,w/n-2);
+c.innerHTML=`<rect x="${X(s)}" width="${X(f)-X(s)}" height="${B}" fill="#e8431f"/>`+C.sales.map((v,i)=>v?`<rect x="${X(i)}" y="${Y(v)}" width="${q}" height="${B-Y(v)}" fill="#f3f5f7"/>`:'').join('')+`<path d="${C.others.map((v,i)=>(i?'L':'M')+(X(i)+q/2).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="#1d2429" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 ${B}H${w}" stroke="#1d2429"/><text x="${X((s+f)/2)}" y="${B-18}" text-anchor="middle" font-weight="700" font-size="${w>600?20:16}" fill="#1d1310">43일, 판매 0</text>`};
+const nums=[...document.querySelectorAll('.num')];document.documentElement.classList.add('js');
+const open=(n,on)=>{$(n.hash.slice(1)).classList.toggle('open',on);n.setAttribute('aria-expanded',on);draw()};
+nums.forEach(n=>{open(n,false);n.onclick=e=>{e.preventDefault();open(n,n.getAttribute('aria-expanded')!='true')}});
+const go=()=>{const h=location.hash.slice(1);const m=h=='home'||h=='career'?h:'work',n=m=='work'&&nums.find(n=>n.hash=='#'+h),e=m=='work'&&h&&$(h);
+for(const k of ['work','career','home'])$('m-'+k).hidden=k!=m;document.querySelectorAll('audio').forEach(a=>a.pause());
+document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m=='home')==(m=='home')));if(n)open(n,true);draw();e?(n||e).scrollIntoView():scrollTo({top:0,behavior:'instant'})};
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{history.pushState(null,'',b.dataset.m=='home'?'#home':location.pathname+location.search);go()});
+addEventListener('hashchange',go);addEventListener('popstate',go);document.querySelectorAll('.moods button').forEach(b=>b.onclick=()=>{const c=b.closest('.ch');c.querySelector('.pose img').src='img/'+b.dataset.i+'.webp';c.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+for(const i of ['steps','chart'])new ResizeObserver(draw).observe($(i));draw();if(location.hash)go()}</script></body></html>
