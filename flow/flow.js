@@ -46,20 +46,20 @@ function rule(p,P){
   const first=dc.findIndex((v,t)=>t>=t0&&v>0),end=(term>=0?left:S),k=t=>t<0?-1:t+s;
   return {stock:stock.map((v,t)=>[t+s,v]).filter(([t])=>t>=p.eo-2),s1:k(s1),s2:k(s2),term:k(term),sold:k(sold),first:k(first),left:end,md,d2,loss:md+end*p.cost*.6,aloss:amd+p.now*p.cost*.6,amd,t0:p.eo-1};
 }
-const STEP=[['in','입고·판매'],['stock','재고 이력'],['pick','우선순위'],['out','할인 시점']];
+const STEP=[['pick','상품 고르기'],['in','입고·판매'],['stock','재고 이력'],['out','할인 시점']];
 class Flow{
-  constructor(draw){this.draw=draw;this.state={scr:'in',id:'P01',wk:96,X:12,d1:20,Z:20}}
+  constructor(draw){this.draw=draw;this.state={scr:'pick',id:'P01',wk:96,X:12,d1:20,Z:20}}
   setState(o){Object.assign(this.state,o);this.draw()}
   renderVals(){
     const s=this.state,p=ITEMS.find(x=>x.id===s.id),set=o=>this.setState(o),r=rule(p,{X:s.X,d1:s.d1,Z:s.Z}),rem=r?r.left:p.now,ix=STEP.findIndex(x=>x[0]===s.scr);
     const go=k=>()=>set({scr:k});
     /* 물길: 두께가 수량에 비례한다 */
-    const V=[p.inn,p.peak,p.now,rem],h=V.map(v=>v?Math.max(2.5,v/p.inn*94):0);
+    const V=[0,p.inn,p.now,rem],h=V.map((v,i)=>i&&!v?0:Math.max(2.5,v/p.inn*94));
     const seg=i=>{const a=h[i],b=i<3?h[i+1]:h[3],x=i*100-(i?.4:0),y=(100-a)/2,z=(100-b)/2;return `M${x} ${y}H${x+62}C${x+84} ${y} ${x+78} ${z} ${i*100+100} ${z}V${z+b}C${x+78} ${z+b} ${x+84} ${y+a} ${x+62} ${y+a}H${x}Z`};
     const poly=(f,t)=>{const a=[],b=[];for(let i=f;i<=t;i++){const q=(X(i)+500/N).toFixed(1);a.push(q+' '+(300-p.cin[i]/top*300).toFixed(1));b.unshift(q+' '+(300-p.cout[i]/top*300).toFixed(1))}return 'M'+a.concat(b).join('L')+'Z'};
     const slowNow=p.slow.some(c=>c[1]>=97);
-    const cap=['누적 입고','최대 재고','현재 재고',r?'규칙 적용 뒤 재고':p.eo?'할인할 재고 없음':'발주 진행 중'];
-    const steps=STEP.map(([k,t],i)=>({k,t,go:go(k),cur:k===s.scr?'step':undefined,n:i===3&&!r?'':nf(V[i])+'개',cap:cap[i],bar:k===s.scr?'#1d2429':'transparent',ink:k===s.scr?'#1d2429':'#3f4a52',w:k===s.scr?700:500}));
+    const cap=['8개 상품 중','누적 입고','현재 재고',r?'규칙 적용 뒤 재고':p.eo?'할인할 재고 없음':'발주 진행 중'];
+    const steps=STEP.map(([k,t],i)=>({k,t,go:go(k),cur:k===s.scr?'step':undefined,n:i===0?p.rank+'순위':i===3&&!r?'':nf(V[i])+'개',cap:cap[i],bar:k===s.scr?'#1d2429':'transparent',ink:k===s.scr?'#1d2429':'#3f4a52',w:k===s.scr?700:400}));
     const ribbon=STEP.map((x,i)=>({d:seg(i),f:i>ix?'#aeb7be':i>=2&&slowNow&&(i<3||r)?'#e8431f':'#1d2429'}));
     /* 세 화면이 함께 쓰는 시간축 */
     const x0=p.x0,N=97-x0,X=k=>(k-x0)/N*1000,pct=k=>((k-x0)/N*100).toFixed(2)+'%';
@@ -77,8 +77,8 @@ class Flow{
     /* 고르기 */
     const lx=v=>(Math.log(v/.2)/Math.log(20/.2)*100),ly=v=>(Math.log(v/.15)/Math.log(36/.15)*100);
     const LB={P01:'l',P02:'d',P03:'r',P04:'u',P05:'r',P06:'r',P07:'l',P08:'l'};
-    const dots=ITEMS.map(q=>{const on=q.id===p.id,z=12+Math.sqrt(q.now*q.cost/1e6)*3.2,b=LB[q.id];return {id:q.id,name:q.name,l:lx(q.months).toFixed(1)+'%',b:ly(q.ret).toFixed(1)+'%',z:z.toFixed(0)+'px',c:q.g===0?'#e8431f':'#f3f5f7',o:on?'3px solid #1d2429':'1px solid #1d2429',w:on?700:500,on:()=>set({id:q.id,wk:96}),lab:b==='r'?'left:calc(50% + '+(z/2+5)+'px);top:50%;transform:translateY(-50%)':b==='l'?'right:calc(50% + '+(z/2+5)+'px);top:50%;transform:translateY(-50%)':b==='u'?'left:50%;transform:translateX(-50%);bottom:calc(50% + '+(z/2+2)+'px)':'left:50%;transform:translateX(-50%);top:calc(50% + '+(z/2+2)+'px)'}});
-    const rows=RANK.map(q=>({r:q.rank,name:q.name,g:GR[q.g],gc:q.g===0?'#932208':'#1d2429',m:q.months.toFixed(1),ret:q.ret.toFixed(1)+'원',now:won(q.now*q.cost),bg:q.id===p.id?'#f3f5f7':'transparent',w:q.id===p.id?700:500,on:()=>set({id:q.id,wk:96})}));
+    const dots=ITEMS.map(q=>{const on=q.id===p.id,z=12+Math.sqrt(q.now*q.cost/1e6)*3.2,b=LB[q.id];return {id:q.id,name:q.name,l:lx(q.months).toFixed(1)+'%',b:ly(q.ret).toFixed(1)+'%',z:z.toFixed(0)+'px',c:q.g===0?'#e8431f':'#f3f5f7',o:on?'3px solid #1d2429':'1px solid #1d2429',w:on?700:400,on:()=>set({id:q.id,wk:96}),lab:b==='r'?'left:calc(50% + '+(z/2+5)+'px);top:50%;transform:translateY(-50%)':b==='l'?'right:calc(50% + '+(z/2+5)+'px);top:50%;transform:translateY(-50%)':b==='u'?'left:50%;transform:translateX(-50%);bottom:calc(50% + '+(z/2+2)+'px)':'left:50%;transform:translateX(-50%);top:calc(50% + '+(z/2+2)+'px)'}});
+    const rows=RANK.map(q=>({r:q.rank,name:q.name,g:GR[q.g],gc:q.g===0?'#932208':'#1d2429',m:q.months.toFixed(1),ret:q.ret.toFixed(1)+'원',now:won(q.now*q.cost),bg:q.id===p.id?'#f3f5f7':'transparent',w:q.id===p.id?700:400,on:()=>set({id:q.id,wk:96})}));
     /* 비우기: 발주를 멈추기 8주 전부터 확대 */
     const t0=r?Math.max(p.start-1,p.eo-9):x0,n4=97-t0,X4=k=>(k-t0)/n4*1000,P4=k=>((k-t0)/n4*100).toFixed(2)+'%',seg4=p.stock.slice(t0).map(v=>v||0),m4=Math.max(...seg4,1)*1.06;
     const act=seg4.map((v,i)=>(i?'L':'M')+(X4(i+t0)+500/n4).toFixed(1)+' '+(300-v/m4*300).toFixed(1)).join('');
@@ -100,12 +100,12 @@ class Flow{
     const plan=`${nf(p.review.agreed_qty)}개를 ${p.review.expected_weeks}주 안에 팔 계획이었`;
     const head={in:['입고·판매',p.t80?(p.t80>p.review.expected_weeks?`${plan}는데, 80%를 파는 데 ${p.t80}주가 걸렸습니다.`:`${plan}고, ${p.t80}주 만에 80%를 팔았습니다.`):`${plan}는데, ${97-p.start+1}주 동안 ${Math.round(p.out/p.review.agreed_qty*100)}%를 팔았습니다.`],
       stock:['재고 이력',NOTE[p.id]],
-      pick:['우선순위',`${p.name}${(p.name.charCodeAt(p.name.length-1)-44032)%28?'은':'는'} 8개 상품 중 ${p.rank}순위입니다. 평균 재고가 ${p.months.toFixed(1)}개월 치였고, 재고 1원당 이익은 연 ${p.ret.toFixed(1)}원이었습니다.`],
+      pick:['상품 고르기',`${p.name}${(p.name.charCodeAt(p.name.length-1)-44032)%28?'은':'는'} 8개 상품 중 ${p.rank}순위입니다. 평균 재고가 ${p.months.toFixed(1)}개월 치였고, 재고 1원당 이익은 연 ${p.ret.toFixed(1)}원이었습니다.`],
       out:['할인 시점',outN.join(' ')]}[s.scr];
     /* 아래 띠: 이 단계가 무엇으로 끝났는지 적고 다음 단계로 넘긴다. 마지막 단계에서는 다음 순위 상품으로 간다 */
     const last=ix===3,np=RANK[p.rank%8],hand={in:p.now?`${nf(p.inn)}개가 들어와 ${nf(p.out)}개를 팔았고, ${nf(p.now)}개가 남았습니다.`:`${nf(p.inn)}개가 들어와 모두 팔렸습니다.`,
       stock:p.now?`많을 때 ${nf(p.peak)}개였던 재고가 지금 ${nf(p.now)}개입니다.`:`많을 때 ${nf(p.peak)}개였던 재고를 모두 팔았습니다.`,
-      pick:`8개 상품 중 ${p.rank}순위입니다.`,
+      pick:`고른 상품: ${p.name}`,
       out:!r?(p.eo?'할인할 재고 없이 끝났습니다.':'아직 발주 중이라 할인 규칙을 적용하지 않습니다.'):r.term>=0?`규칙대로 하면 ${nf(r.left)}개를 정리하고 끝납니다.`:r.sold>=0?'규칙대로 하면 모두 팔고 끝납니다.':`규칙대로 하면 ${nf(r.left)}개가 남습니다.`}[s.scr];
     return {items:ITEMS.map(q=>({id:q.id,name:q.name})),id:s.id,pickItem:e=>set({id:e.target.value,wk:96}),cat:p.cat,
       state:slowNow?'정체 재고':p.eo?(p.now?'발주 중단':'다 팔림'):'판매 중',stBg:slowNow?'#e8431f':'#aeb7be',steps,ribbon,
@@ -116,7 +116,7 @@ class Flow{
       stockPath:line(p.stock,mk*1.06,200),stockArea:line(p.stock,mk*1.06,200)+`L${L1} 200L${F} 200Z`,saleBars:bars(p.sale,ms,110),bPlan:bars(p.plan,mi,70),bExtra:bars(p.extra,mi,70),bAuto:bars(p.auto,mi,70),mk:nf(mk),ms:nf(ms),mi:nf(mi),ev,
       dots,rows,mx:lx(MM).toFixed(1)+'%',my:ly(MR).toFixed(1)+'%',
       act,actArea:act+`L${(X4(96)+500/n4).toFixed(1)} 300L${(500/n4).toFixed(1)} 300Z`,rl,mk4,t4,cmp,Xv:s.X,dv:s.d1,Zv:s.Z,d2:r?r.d2:40,sX:e=>set({X:+e.target.value}),sd:e=>set({d1:+e.target.value}),sZ:e=>set({Z:+e.target.value}),
-      num:ix+1+' / 4',hand,nb:last?'다음 상품: '+np.name:'다음: '+STEP[ix+1][1],ngo:()=>set(last?{id:np.id,scr:'in',wk:96}:{scr:STEP[ix+1][0]}),hasBack:ix>0,bgo:()=>set({scr:STEP[ix-1][0]})};
+      num:ix+1+' / 4',hand,nb:last?'다음 상품 고르기':'다음: '+STEP[ix+1][1],ngo:()=>set(last?{id:np.id,scr:'pick',wk:96}:{scr:STEP[ix+1][0]}),hasBack:ix>0,bgo:()=>set({scr:STEP[ix-1][0]})};
   }
 }
 if(typeof module!=='undefined')module.exports={rule,ITEMS,Flow};
