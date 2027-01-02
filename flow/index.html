@@ -20,8 +20,10 @@ body{margin:0;overflow-x:clip}
 .rf .go>div{max-width:1240px;margin:0 auto;padding:14px max(4vw,18px);display:flex;align-items:center;gap:10px 18px}
 .rf .go p{margin:0;flex:1;font-size:16px;line-height:1.4}.rf .go .n{color:#c3ccd3;white-space:nowrap}.rf .go :focus-visible{outline-color:#fff}
 .rf .go button{border:0;border-radius:6px;font-weight:700;padding:12px 20px;white-space:nowrap}.rf .go .next{background:#e8431f;color:#1d1310}.rf .go .back{background:#3f4a52;color:#fff}
+.rf .pick{display:grid;gap:8px;margin-top:8px}.rf .pick button{border:1px solid #1d2429;border-radius:6px;padding:9px 6px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.4}
+.rf .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 20px}.rf .res>div{display:flex;flex-direction:column;border-top:1px solid #1d2429;padding-top:10px;line-height:1.5}
 .rf nav+div path{transition:fill .35s}
-@media(max-width:700px){.rf .go>div{flex-wrap:wrap}.rf .go p{flex:1 1 70%;font-size:14px}.rf .go .next{flex:1}.rf .sn{font-size:16px!important}.rf .st{padding:10px 6px 10px 0!important}.rf .c th{white-space:normal}.rf .c th,.rf .c td{padding-inline:4px}}
+@media(max-width:700px){.rf .go>div{flex-wrap:wrap}.rf .go p{flex:1 1 70%;font-size:14px}.rf .go .next{flex:1}.rf .sn{font-size:16px!important}.rf .st{padding:10px 6px 10px 0!important}}
 </style></head><body>
 <div id="app"></div>
 <template id="tpl">
@@ -156,22 +158,21 @@ body{margin:0;overflow-x:clip}
 <sc-if value="{{isOut}}">
 <sc-if value="{{hasRule}}">
 <div style="display: flex; flex-wrap: wrap; gap: 32px 48px">
-<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px">
-<div><label for="rx" style="display: flex; justify-content: space-between; gap: 12px"><span>할인 시작 기준 (재고 주수)</span><b style="white-space: nowrap">{{Xv}}주 초과</b></label><input id="rx" type="range" min="4" max="30" value="{{Xv}}" onInput="{{sX}}" onChange="{{sX}}"></div>
-<div><label for="rd" style="display: flex; justify-content: space-between; gap: 12px"><span>첫 할인율</span><b>{{dv}}%</b></label><input id="rd" type="range" min="5" max="50" step="5" value="{{dv}}" onInput="{{sd}}" onChange="{{sd}}"></div>
-<div><label for="rz" style="display: flex; justify-content: space-between; gap: 12px"><span>할인 시작 후 정리까지</span><b>{{Zv}}주</b></label><input id="rz" type="range" min="6" max="40" step="2" value="{{Zv}}" onInput="{{sZ}}" onChange="{{sZ}}"></div>
-<p style="margin: 0; font-size: 14px; color: #3f4a52">4주 뒤 판매가 1.3배에 못 미치면 할인율을 {{d2}}%로 올립니다. 판매는 30% 할인에 1.3배, 50% 할인에 1.6배로 늘고, 남은 재고는 원가의 60%를 손실로 잡는 가정입니다.</p>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 22px">
+<div role="group" aria-labelledby="gp"><b id="gp">행사</b>
+<div class="pick" style="grid-template-columns: repeat(3, minmax(0, 1fr))"><button data-for="o of opts" type="button" aria-pressed="{{o.p}}" onClick="{{o.on}}" style="background: {{o.bg}}; color: {{o.ink}}"><b>{{o.t}}</b><span style="font-size: 14px">{{o.m}}</span></button></div></div>
+<sc-if value="{{promoOn}}"><div role="group" aria-labelledby="gw"><b id="gw">시작</b>
+<div class="pick" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><button data-for="o of waits" type="button" aria-pressed="{{o.p}}" onClick="{{o.on}}" style="background: {{o.bg}}; color: {{o.ink}}"><b>{{o.t}}</b></button></div></div></sc-if>
 </div>
 <div style="flex: 999 1 560px">
-<div style="position: relative; height: 320px; border-bottom: 1px solid #1d2429">
-<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="{{actArea}}" fill="#f3f5f7"></path><path d="{{act}}" fill="none" stroke="#1d2429" stroke-width="2.5" vector-effect="non-scaling-stroke"></path><path d="{{rl}}" fill="none" stroke="#e8431f" stroke-width="4" vector-effect="non-scaling-stroke"></path></svg>
+<div class="res"><div data-for="c of cmp"><span>{{c.t}}</span><b style="font-size: 20px">{{c.b}}</b><span style="font-size: 14px; color: #3f4a52">{{c.a}}</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 18px; margin: 20px 0 8px; font-size: 14px"><span>흰 면: 지난 8주 재고</span><span>점선: 정상가</span><sc-if value="{{promoOn}}"><b style="color: #932208">빨간 선: {{pn}}</b></sc-if></div>
+<div style="position: relative; height: 300px; border-bottom: 1px solid #1d2429">
+<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="{{actArea}}" fill="#f3f5f7"></path><path d="{{act}}" fill="none" stroke="#1d2429" stroke-width="2.5" vector-effect="non-scaling-stroke"></path><path d="{{l0}}" fill="none" stroke="#1d2429" stroke-width="2.5" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"></path><path d="{{rl}}" fill="none" stroke="#e8431f" stroke-width="4" vector-effect="non-scaling-stroke"></path></svg>
 <div data-for="m of mk4" style="position: absolute; top: 0; bottom: 0; left: {{m.l}}; border-left: 1px dashed #1d2429"><span style="position: absolute; top: {{m.y}}; {{m.side}}; white-space: nowrap; font-size: 14px; background: #cacfd4; padding: 0 5px">{{m.t}}</span></div>
 </div>
 <div style="position: relative; height: 26px; font-size: 14px; color: #3f4a52"><span data-for="t of t4" style="position: absolute; left: {{t.l}}; white-space: nowrap; border-left: 1px solid #3f4a52; padding-left: 5px">{{t.t}}</span></div>
-<table class="t c" style="margin-top: 10px">
-<thead><tr><th scope="col" style="width: 46%; text-align: left">11월 2일 주 기준</th><th scope="col" style="width: 27%; text-align: right">실제 (검은 선)</th><th scope="col" style="width: 27%; text-align: right">규칙 (빨간 선)</th></tr></thead>
-<tbody><tr data-for="c of cmp"><th scope="row" style="font-weight: 400; white-space: normal">{{c.t}}</th><td style="text-align: right">{{c.a}}</td><td style="text-align: right; font-weight: 700">{{c.b}}</td></tr></tbody>
-</table>
+<p style="margin: 14px 0 0; max-width: 46em; font-size: 14px; color: #3f4a52">판매 배수는 실적이 아니라 가정한 값입니다. 최근 4주 판매가 이어지고, 행사는 다 팔릴 때까지 계속하며, 추가 입고는 없다고 보고 계산합니다. 1+1은 개당 50%, 2+1은 개당 33% 할인으로 봅니다.</p>
 </div>
 </div>
 </sc-if>
