@@ -36,8 +36,18 @@ for(const t of ['click','input','change','mousemove'])app.addEventListener(t,e=>
   for(let el=e.target;el&&el!==app;el=el.parentNode)if(el.on&&el.on[t]){el.on[t]({target:e.target,currentTarget:el,clientX:e.clientX});return}});
 /* 주소 뒤 #상품/화면 으로 바로 열 수 있다 */
 const read=()=>{const [id,scr]=location.hash.slice(1).split('/');return {...(ITEMS.some(p=>p.id===id)&&{id}),...(STEP.some(s=>s[0]===scr)&&{scr})}};
+/* 단계가 바뀌면 본문이 다음은 오른쪽, 이전은 왼쪽에서 들어온다. 상품이 바뀌면 처음부터 다시 들어온다 */
+let was=null;
+function turn(){
+  const {scr,id}=flow?flow.state:{},i=STEP.findIndex(s=>s[0]===scr),now={i,id},from=was;was=now;
+  if(!from||from.i===i)return;
+  const d=from.id!==id||i>from.i?1:-1,m=app.querySelector('main'),top=app.querySelector('nav').getBoundingClientRect().top+scrollY-12;
+  if(scrollY>top)scrollTo(0,top);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)m.animate([{opacity:0,transform:`translateX(${d*70}px)`},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
+}
 const flow=new Flow(()=>{
   const f=document.createDocumentFragment();kids(tpl,flow.renderVals(),f);patch(app,f);
+  turn();
   const h='#'+flow.state.id+'/'+flow.state.scr;if(location.hash!==h)history[flow.shown&&flow.shown!==flow.state.scr?'pushState':'replaceState'](null,'',h);flow.shown=flow.state.scr;
 });
 addEventListener('popstate',()=>{const o=read();flow.shown=o.scr||flow.shown;flow.setState(o)});

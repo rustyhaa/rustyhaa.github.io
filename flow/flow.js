@@ -60,7 +60,7 @@ class Flow{
     const slowNow=p.slow.some(c=>c[1]>=97);
     const cap=['누적 입고','최대 재고','현재 재고',r?'규칙 적용 뒤 재고':p.eo?'할인할 재고 없음':'발주 진행 중'];
     const steps=STEP.map(([k,t],i)=>({k,t,go:go(k),cur:k===s.scr?'step':undefined,n:i===3&&!r?'':nf(V[i])+'개',cap:cap[i],bar:k===s.scr?'#1d2429':'transparent',ink:k===s.scr?'#1d2429':'#3f4a52',w:k===s.scr?700:500}));
-    const ribbon=STEP.map((x,i)=>({d:seg(i),f:i>=2&&slowNow&&(i<3||r)?'#e8431f':x[0]===s.scr?'#1d2429':'#8b969f'}));
+    const ribbon=STEP.map((x,i)=>({d:seg(i),f:i>ix?'#aeb7be':i>=2&&slowNow&&(i<3||r)?'#e8431f':'#1d2429'}));
     /* 세 화면이 함께 쓰는 시간축 */
     const x0=p.x0,N=97-x0,X=k=>(k-x0)/N*1000,pct=k=>((k-x0)/N*100).toFixed(2)+'%';
     const line=(a,m,H)=>a.slice(x0).map((v,i)=>(i?'L':'M')+(X(i+x0)+500/N).toFixed(1)+' '+(H-(v||0)/m*H).toFixed(1)).join('');
@@ -102,7 +102,11 @@ class Flow{
       stock:['재고 이력',NOTE[p.id]],
       pick:['우선순위',`${p.name}${(p.name.charCodeAt(p.name.length-1)-44032)%28?'은':'는'} 8개 상품 중 ${p.rank}순위입니다. 평균 재고가 ${p.months.toFixed(1)}개월 치였고, 재고 1원당 이익은 연 ${p.ret.toFixed(1)}원이었습니다.`],
       out:['할인 시점',outN.join(' ')]}[s.scr];
-    const ni=(ix+1)%4,next=['','다음: '+STEP[ni][1],STEP[ni][0]];
+    /* 아래 띠: 이 단계가 무엇으로 끝났는지 적고 다음 단계로 넘긴다. 마지막 단계에서는 다음 순위 상품으로 간다 */
+    const last=ix===3,np=RANK[p.rank%8],hand={in:p.now?`${nf(p.inn)}개가 들어와 ${nf(p.out)}개를 팔았고, ${nf(p.now)}개가 남았습니다.`:`${nf(p.inn)}개가 들어와 모두 팔렸습니다.`,
+      stock:p.now?`많을 때 ${nf(p.peak)}개였던 재고가 지금 ${nf(p.now)}개입니다.`:`많을 때 ${nf(p.peak)}개였던 재고를 모두 팔았습니다.`,
+      pick:`8개 상품 중 ${p.rank}순위입니다.`,
+      out:!r?(p.eo?'할인할 재고 없이 끝났습니다.':'아직 발주 중이라 할인 규칙을 적용하지 않습니다.'):r.term>=0?`규칙대로 하면 ${nf(r.left)}개를 정리하고 끝납니다.`:r.sold>=0?'규칙대로 하면 모두 팔고 끝납니다.':`규칙대로 하면 ${nf(r.left)}개가 남습니다.`}[s.scr];
     return {items:ITEMS.map(q=>({id:q.id,name:q.name})),id:s.id,pickItem:e=>set({id:e.target.value,wk:96}),cat:p.cat,
       state:slowNow?'정체 재고':p.eo?(p.now?'발주 중단':'다 팔림'):'판매 중',stBg:slowNow?'#e8431f':'#aeb7be',steps,ribbon,
       h:head[0],sub:head[1],isIn:s.scr==='in',isStock:s.scr==='stock',isPick:s.scr==='pick',isOut:s.scr==='out',timed:s.scr==='in'||s.scr==='stock',hasRule:!!r,
@@ -112,7 +116,7 @@ class Flow{
       stockPath:line(p.stock,mk*1.06,200),stockArea:line(p.stock,mk*1.06,200)+`L${L1} 200L${F} 200Z`,saleBars:bars(p.sale,ms,110),bPlan:bars(p.plan,mi,70),bExtra:bars(p.extra,mi,70),bAuto:bars(p.auto,mi,70),mk:nf(mk),ms:nf(ms),mi:nf(mi),ev,
       dots,rows,mx:lx(MM).toFixed(1)+'%',my:ly(MR).toFixed(1)+'%',
       act,actArea:act+`L${(X4(96)+500/n4).toFixed(1)} 300L${(500/n4).toFixed(1)} 300Z`,rl,mk4,t4,cmp,Xv:s.X,dv:s.d1,Zv:s.Z,d2:r?r.d2:40,sX:e=>set({X:+e.target.value}),sd:e=>set({d1:+e.target.value}),sZ:e=>set({Z:+e.target.value}),
-      nb:next[1],ngo:()=>{set({scr:next[2]});window.scrollTo(0,0)}};
+      num:ix+1+' / 4',hand,nb:last?'다음 상품: '+np.name:'다음: '+STEP[ix+1][1],ngo:()=>set(last?{id:np.id,scr:'in',wk:96}:{scr:STEP[ix+1][0]}),hasBack:ix>0,bgo:()=>set({scr:STEP[ix-1][0]})};
   }
 }
 if(typeof module!=='undefined')module.exports={rule,ITEMS,Flow};
