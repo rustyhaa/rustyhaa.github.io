@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재고 흐름</title>
+<meta name="description" content="가상 상품 8개의 입고, 판매, 재고, 할인을 한 시간축에서 봅니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#cacfd4;--ink:#1d2429;--sub:#3f4a52;--line:#9da7af;--hot:#e8431f;--deep:#a82c10}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}a:hover{color:#932208}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var(--ink)}
+.page{max-width:1360px;margin:auto;padding:0 max(3vw,18px) 56px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:18px 0;font-size:15px;color:var(--sub)}header b{font-size:20px;color:var(--ink);margin-right:14px}
+.all{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0 44px;align-items:start}
+h2{display:inline-block;font-size:19px;line-height:1.3;padding:2px 8px;margin-left:-8px;border-radius:4px;scroll-margin:80px}
+.rail ol{list-style:none;padding:0;margin:8px 0 0}.rail button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);padding:9px 10px 10px}
+.rail button b{display:block;line-height:1.35}.rail small{display:block;font-size:14px;color:var(--sub)}.rail i{display:block;height:6px;margin-top:5px}
+.sum{border-top:2px solid var(--ink);padding:10px 10px 0;font-size:15px}.sum div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.who h1{font-size:clamp(27px,3vw,38px);line-height:1.2;letter-spacing:-.025em}.tag{color:#1d1310;font-weight:700;padding:3px 11px;border-radius:6px}
+.note{margin-top:8px;font-size:17px;max-width:46em;min-height:3.1em}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin:12px 0 4px}.read{display:flex;flex-wrap:wrap;gap:0 18px}
+.sw{display:flex;background:#aeb7be;border-radius:6px;padding:3px}.sw button,.re{border:0;border-radius:4px;padding:4px 12px;font-size:15px;font-weight:700}.re{background:none;text-decoration:underline;text-underline-offset:4px}
+.g{display:grid;grid-template-columns:232px minmax(0,1fr);gap:0 24px}
+.side{padding:12px 0 14px;border-top:1px solid var(--line);font-size:15px}.side p{display:flex;justify-content:space-between;gap:10px}.side .big{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.3}.side .say{display:block;margin-top:4px;color:var(--sub)}
+.side u{display:inline-block;width:10px;height:10px;margin-right:7px}.ctl{display:flex;justify-content:space-between;gap:10px;margin-top:9px}
+.plots{grid-column:2;grid-row:1/span 4;position:relative;display:grid;grid-template-rows:subgrid}
+.g>.s1{grid-row:1}.g>.s2{grid-row:2}.g>.s3{grid-row:3}.g>.s4{grid-row:4}.g>.side{grid-column:1}
+.pl{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--ink)}.pl svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - 12px)}.pl.st{grid-row:3/span 2;min-height:330px}
+.v{position:absolute;top:0;bottom:0;border-left:1px dashed var(--ink);pointer-events:none}.v.e{border-left:1px solid;opacity:.4}
+.pins{grid-column:2;position:relative;height:58px}.pins button{position:absolute;transform:translateX(-50%);width:26px;height:26px;border:0;border-radius:13px;color:#fff;font-size:14px;font-weight:700;padding:0}
+.mk{position:absolute;top:0;bottom:0;border-left:2px solid}.mk span{position:absolute;white-space:nowrap;font-size:14px;line-height:1.5;background:var(--bg);padding:0 5px}
+.foot{grid-column:2}.ticks{position:relative;height:26px;font-size:14px;color:var(--sub)}.ticks span{position:absolute;white-space:nowrap;border-left:1px solid var(--sub);padding-left:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;margin-top:30px}
+table{border-collapse:collapse;width:100%;margin-top:8px}th,td{padding:9px 4px;border-top:1px solid var(--line);text-align:right;font-weight:400}th:first-child{text-align:left}thead th,td:last-child{font-weight:700}
+.ev{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 0}.ev>span:first-child{width:26px;height:26px;border-radius:13px;color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}.ev small{display:block;font-size:15px;color:var(--sub)}
+.small{font-size:15px;color:var(--sub);margin-top:10px}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1000px){.all{grid-template-columns:minmax(0,1fr)}.rail{order:0;margin-bottom:22px}.rail ol{display:flex;overflow-x:auto;gap:8px;padding-bottom:8px}.rail li{flex:0 0 190px}.sum{display:grid;gap:0 28px}}
+@media(max-width:700px){.g{grid-template-columns:minmax(0,1fr)}.g>.side,.pins,.foot,.plots{grid-column:1;grid-row:auto!important}.plots{display:contents}.v.m{display:none}.two{grid-template-columns:minmax(0,1fr)}
+.pins{order:0}.s1{order:1}.pl.a{order:2;height:100px}.s2{order:3}.pl.b{order:4;height:100px}.s3{order:5}.s4{order:6}.pl.st{order:7;grid-row:auto;height:300px;min-height:0}.foot{order:8}.pl{border-top:0}}
+</style></head><body>
+<div id="app"></div>
+<template id="tpl">
+<div class="page">
+<header><span><b>재고 흐름</b><a href="../">박성하 홈</a></span><span>가상 데이터, 2026년 11월 2일 주 기준</span></header>
+<div class="all">
+<aside class="rail">
+<h2 id="at-pick" style="background:{{at.pick}};color:{{ink.pick}}">우선순위</h2>
+<ol><li data-for="q of list"><button type="button" aria-current="{{q.cur}}" onclick="{{q.on}}" style="background:{{q.bg}}"><b>{{q.r}}. {{q.name}}</b><small><span style="color:{{q.gc}};font-weight:700">{{q.g}}</span></small><small>{{q.m}}</small><i style="width:{{q.w}};background:{{q.c}}"></i></button></li></ol>
+<div class="sum"><b>8개 상품 합계</b><small>추가 발주와 할인 규칙은 모든 상품에 적용합니다.</small>
+<div><span>현재 재고</span><b>{{sumNow}}</b></div>
+<sc-if value="{{chg}}"><div><span>실제 기록</span><span>{{sumWas}}</span></div><div><span>품절로 놓친 이익</span><span>{{sumLost}}</span></div></sc-if>
+<div><span>할인·재고 손실, 실제 할인</span><span>{{sumA}}</span></div><div><span>할인·재고 손실, 규칙</span><b>{{sumR}}</b></div></div>
+</aside>
+<main>
+<div class="who"><h1>{{name}}</h1><span class="tag" style="background:{{stBg}}">{{state}}</span><span>{{cat}}</span></div>
+<p class="note">{{note}}</p>
+<div class="bar"><div class="read"><b>{{read.date}}</b><span>입고 {{read.inn}}</span><span>판매 {{read.out}}</span><span>재고 {{read.now}}</span><span>{{read.off}}</span></div>
+<div style="display:flex;gap:10px"><sc-if value="{{moved}}"><button type="button" class="re" onclick="{{reset}}">되돌리기</button></sc-if><div class="sw" role="group" aria-label="기간"><button type="button" aria-pressed="{{pF}}" onclick="{{far}}" style="background:{{fB}};color:{{fC}}">전체</button><button type="button" aria-pressed="{{pN}}" onclick="{{near}}" style="background:{{nB}};color:{{nC}}">최근 26주</button></div></div></div>
+<div class="g" style="grid-template-rows:auto"><div class="pins"><button data-for="e of pins" type="button" aria-label="{{e.t}}" onclick="{{e.on}}" style="left:{{e.l}};top:{{e.y}};background:{{e.c}}">{{e.n}}</button></div></div>
+<div class="g">
+<div class="side s1"><h2 id="at-in" style="background:{{at.in}};color:{{ink.in}}">입고</h2><p class="big">{{inn}}개</p><p data-for="x of src"><span><u style="background:{{x.c}}"></u>{{x.t}}</span><span>{{x.n}}</span></p>
+<sc-if value="{{hasEx}}"><label class="ctl" for="ex"><span>추가 발주를 줄인다면</span><b>{{ex}}%</b></label><input id="ex" type="range" min="0" max="100" step="10" value="{{ex}}" oninput="{{setEx}}"></sc-if></div>
+<div class="side s2"><h2 id="at-sale" style="background:{{at.sale}};color:{{ink.sale}}">판매</h2><p class="big">{{out}}개</p><p><span>계획 {{planN}}개의 80%</span><span>{{t80}}</span></p><p><span>예상 판매 기간</span><span>{{exp}}주</span></p><sc-if value="{{lost}}"><p style="color:#932208;font-weight:700"><span>품절로 못 판 수량</span><span>{{lost}}개</span></p></sc-if></div>
+<div class="side s3"><h2 id="at-stock" style="background:{{at.stock}};color:{{ink.stock}}">재고</h2><p class="big">{{now}}개</p><p><span>가장 많았을 때</span><span>{{peak}}개</span></p></div>
+<div class="side s4"><h2 id="at-out" style="background:{{at.out}};color:{{ink.out}}">할인</h2><p class="say">{{word}}</p>
+<sc-if value="{{hasRule}}"><label class="ctl" for="rx"><span>재고가 이만큼 넘으면 할인</span><b>{{Xv}}주 치</b></label><input id="rx" type="range" min="4" max="30" step="1" value="{{Xv}}" oninput="{{sX}}"><label class="ctl" for="rd"><span>첫 할인율</span><b>{{dv}}%</b></label><input id="rd" type="range" min="5" max="50" step="5" value="{{dv}}" oninput="{{sd}}"><label class="ctl" for="rz"><span>할인 시작 후 정리까지</span><b>{{Zv}}주</b></label><input id="rz" type="range" min="6" max="40" step="2" value="{{Zv}}" oninput="{{sZ}}"></sc-if></div>
+<div class="plots" onmousemove="{{move}}">
+<div class="pl a"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{bars.plan}}" fill="#1d2429"></path><path d="{{bars.auto}}" fill="#66727b"></path><path d="{{bars.extra}}" fill="#a82c10"></path><path d="{{bars.gone}}" fill="none" stroke="#a82c10" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"></path></svg></div>
+<div class="pl b"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{sb}}" fill="#f3f5f7"></path><path d="{{lb}}" fill="none" stroke="#a82c10" vector-effect="non-scaling-stroke"></path></svg></div>
+<div class="pl st"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="{{stArea}}" fill="#aeb7be"></path><path data-for="c of slow" d="{{c.d}}" fill="#f08e78"></path><path d="{{actual}}" fill="none" stroke="#66727b" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"></path><path d="{{stLine}}" fill="none" stroke="#1d2429" stroke-width="2.5" vector-effect="non-scaling-stroke"></path><path d="{{rl}}" fill="none" stroke="#a82c10" stroke-width="4" vector-effect="non-scaling-stroke"></path></svg>
+<div class="mk" data-for="m of mk" style="left:{{m.l}};border-color:{{m.c}}"><span style="top:{{m.y}};{{m.side}};color:{{m.c}}">{{m.t}}</span></div></div>
+<div class="v e m" data-for="e of pins" style="left:{{e.l}};border-color:{{e.c}}"></div>
+<div class="v m" style="left:{{cxp}}"></div>
+</div>
+<div class="foot"><div class="ticks"><span data-for="t of ticks" style="left:{{t.l}}">{{t.t}}</span></div>
+<label class="hid" for="week">볼 주 고르기</label><input id="week" type="range" min="{{wmin}}" max="96" value="{{wk}}" oninput="{{setWk}}">
+<p class="small" style="margin:0">검은 선은 재고, 붉은 면은 정체 구간, 진한 빨간 선은 할인 규칙을 적용한 재고입니다.<sc-if value="{{cut}}"> 회색 점선은 실제 재고입니다.</sc-if></p></div>
+</div>
+<div class="two">
+<section><h2>할인 결과</h2><sc-if value="{{hasRule}}"><table><thead><tr><th scope="col">11월 2일 주 기준</th><th scope="col">실제 할인</th><th scope="col">규칙</th></tr></thead><tbody><tr data-for="c of cmp"><th scope="row">{{c.t}}</th><td>{{c.a}}</td><td>{{c.b}}</td></tr></tbody></table></sc-if><sc-if value="{{noRule}}"><p class="small">{{word}}</p></sc-if>
+<p class="small">4주 뒤 판매가 1.3배에 못 미치면 할인율을 {{d2}}%로 올립니다. 판매는 30% 할인에 1.3배, 50% 할인에 1.6배로 늘고, 남은 재고는 원가의 60%를 손실로 잡는 가정입니다.</p>
+<p class="small">우선순위는 최근 52주 재고 개월 수와 재고 1원당 이익으로 나눕니다. 추가 발주를 줄이면 재고가 있는 만큼만 판 것으로 계산하고, 정체 구간은 재고가 12주 치를 넘을 때만 표시합니다.</p></section>
+<section><h2>실제 기록</h2><div style="margin-top:8px"><button data-for="e of ev" type="button" class="ev" onclick="{{e.on}}"><span style="background:{{e.c}}">{{e.n}}</span><span><b>{{e.t}}</b><small>{{e.d}}</small></span></button></div></section>
+</div>
+</main>
+</div>
+</div>
+</template>
+<script src="data.js"></script>
+<script src="flow.js"></script>
+<script src="view.js"></script>
+</body></html>
