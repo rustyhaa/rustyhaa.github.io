@@ -13,6 +13,7 @@ input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var
 .page{max-width:1360px;margin:auto;padding:0 max(3vw,18px) 56px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:18px 0;font-size:15px;color:var(--sub)}header b{font-size:20px;color:var(--ink);margin-right:14px}
 .all{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0 44px;align-items:start}
+h3{font-size:17px;margin-top:20px}.tt{font-size:14px;margin:10px 0 0}.tt th,.tt td{padding:6px 4px}.tt th:first-child{padding-left:10px}.tt td:last-child,.tt th:last-child{padding-right:10px}
 h2{display:inline-block;font-size:19px;line-height:1.3;padding:2px 8px;margin-left:-8px;border-radius:4px;scroll-margin:80px}
 .rail ol{list-style:none;padding:0;margin:8px 0 0}.rail button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);padding:9px 10px 10px}
 .rail button b{display:block;line-height:1.35}.rail small{display:block;font-size:14px;color:var(--sub)}.rail i{display:block;height:6px;margin-top:5px}
@@ -51,7 +52,8 @@ table{border-collapse:collapse;width:100%;margin-top:8px}th,td{padding:9px 4px;b
 <div class="sum"><b>8개 상품 합계</b><small>추가 발주와 할인 규칙은 모든 상품에 적용합니다.</small>
 <div><span>현재 재고</span><b>{{sumNow}}</b></div>
 <sc-if value="{{chg}}"><div><span>실제 기록</span><span>{{sumWas}}</span></div><div><span>품절로 놓친 이익</span><span>{{sumLost}}</span></div></sc-if>
-<div><span>할인·재고 손실, 실제 할인</span><span>{{sumA}}</span></div><div><span>할인·재고 손실, 규칙</span><b>{{sumR}}</b></div></div>
+</div>
+<sc-if value="{{hasT}}"><table class="tt"><thead><tr><th scope="col">할인 대상 {{tn}}개</th><th scope="col">실제</th><th scope="col">규칙</th></tr></thead><tbody><tr data-for="c of tot"><th scope="row">{{c.t}}</th><td>{{c.a}}</td><td>{{c.b}}</td></tr></tbody></table></sc-if>
 </aside>
 <main>
 <div class="who"><h1>{{name}}</h1><span class="tag" style="background:{{stBg}}">{{state}}</span><span>{{cat}}</span></div>
@@ -80,7 +82,10 @@ table{border-collapse:collapse;width:100%;margin-top:8px}th,td{padding:9px 4px;b
 </div>
 <div class="two">
 <section><h2>할인 결과</h2><sc-if value="{{hasRule}}"><table><thead><tr><th scope="col">11월 2일 주 기준</th><th scope="col">실제 할인</th><th scope="col">규칙</th></tr></thead><tbody><tr data-for="c of cmp"><th scope="row">{{c.t}}</th><td>{{c.a}}</td><td>{{c.b}}</td></tr></tbody></table></sc-if><sc-if value="{{noRule}}"><p class="small">{{word}}</p></sc-if>
-<p class="small">4주 뒤 판매가 1.3배에 못 미치면 할인율을 {{d2}}%로 올립니다. 판매는 30% 할인에 1.3배, 50% 할인에 1.6배로 늘고, 남은 재고는 원가의 60%를 손실로 잡는 가정입니다.</p>
+<h3>가정 바꾸기</h3>
+<div><label class="ctl" for="a30"><span>30% 할인하면 판매</span><b>{{r30t}}배</b></label><input id="a30" type="range" min="1" max="2.5" step="0.1" value="{{r30}}" oninput="{{s30}}"></div><div><label class="ctl" for="a50"><span>50% 할인하면 판매</span><b>{{r50t}}배</b></label><input id="a50" type="range" min="1" max="3" step="0.1" value="{{r50}}" oninput="{{s50}}"></div><div><label class="ctl" for="al"><span>남은 재고에서 잃는 원가</span><b>{{loss}}%</b></label><input id="al" type="range" min="0" max="100" step="10" value="{{loss}}" oninput="{{sL}}"></div>
+<sc-if value="{{hasT}}"><p style="margin-top:12px">이 세 가정을 65가지로 바꿔 할인 대상 {{tn}}개를 다시 계산하면, 규칙이 실제보다 나은 경우는 정리 기간 {{grid.0}}가지, 차지한 공간 {{grid.1}}가지, 손실 {{grid.2}}가지입니다.</p></sc-if>
+<p class="small">할인을 시작하고 4주 동안 판매가 1.3배에 못 미치면 할인율을 {{d2}}%로 올립니다. 차지한 공간은 매주 남은 재고의 파레트 수를 더한 값이고, 상품 부피는 가상 값입니다. 아직 재고가 남은 상품은 정리 기간을 11월 2일 주까지로 셉니다.</p>
 <p class="small">우선순위는 최근 52주 재고 개월 수와 재고 1원당 이익으로 나눕니다. 추가 발주를 줄이면 재고가 있는 만큼만 판 것으로 계산하고, 정체 구간은 재고가 12주 치를 넘을 때만 표시합니다.</p></section>
 <section><h2>실제 기록</h2><div style="margin-top:8px"><button data-for="e of ev" type="button" class="ev" onclick="{{e.on}}"><span style="background:{{e.c}}">{{e.n}}</span><span><b>{{e.t}}</b><small>{{e.d}}</small></span></button></div></section>
 </div>
