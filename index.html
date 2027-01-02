@@ -85,7 +85,7 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 </main>
 <section class="end" id="contact"><div class="in"><div><h2>비어 있는 칸이 있다면, 불러 주세요</h2><p>채용이나 협업 제안은 링크드인 메시지로 받습니다.</p></div><a class="btn" href="https://www.linkedin.com/in/sungha-park-8aa88a234">링크드인으로 연락하기</a></div></section>
 <script src="data.js"></script><script>{
-const T=[['in','flow/#in','계획대로 팔리고 있나','들어온 물량이 매장에서 팔리기까지 주 단위로 따라갑니다.','입고와 판매'],['pile','flow/#stock','이 재고는 왜 쌓였나','입고, 판매, 재고, 행사를 한 시간축에 놓고 봅니다.','재고'],['pick','flow/#pick','무엇부터 손봐야 하나','재고 부담과 수익을 함께 보고 먼저 볼 순서를 정합니다.','우선순위'],['out','flow/#out','언제 털어야 하나','할인 규칙을 바꾸면 재고가 얼마나 빨리 빠지는지 돌려 봅니다.','할인']];
+const T=[['in','https://rustyhaa.github.io/import-lifecycle-demo/','계획대로 팔리고 있나','들어온 물량이 매장에서 팔리기까지 주 단위로 따라갑니다.','품의 추적'],['pile','https://rustyhaa.github.io/product-lifecycle-demo/','이 재고는 왜 쌓였나','입고, 판매, 재고, 행사를 한 시간축에 놓고 봅니다.','상품 한 장'],['pick','https://scm-diagnosis.vercel.app','무엇부터 손봐야 하나','재고 부담과 수익을 함께 보고 먼저 볼 순서를 정합니다.','상품 운영진단'],['out','https://rustyhaa.github.io/disp-lifecycle-site/easy.html','언제 털어야 하나','할인 규칙을 바꾸면 재고가 얼마나 빨리 빠지는지 돌려 봅니다.','처분 정책 시뮬레이터']];
 const $=i=>document.getElementById(i);
 $('tools').innerHTML=T.map(([k,u,q,d,n])=>`<a href="${u}"><img src="img/${k}.jpg" alt="" width="800" height="540"><h3>${q}</h3><p>${d}</p><u>${n}</u><small>가상 데이터</small></a>`).join('');
 const c=DATA.cases.find(c=>c.product=='FOODS_3_587'),el=$('chart');
